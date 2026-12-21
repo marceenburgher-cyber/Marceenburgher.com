@@ -12,13 +12,40 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1B1F3B}
 a{color:#1B1F3B}a:hover{color:#B85A0E}
 </style>
 <style>html{scroll-behavior:smooth}img{max-width:100%}</style>
+<style>
+#menuBtn{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:0;border-radius:12px;background:#E9F2FB;color:#214171;cursor:pointer;padding:0}
+#menuBtn svg{width:26px;height:26px}
+#menuBtn .x{display:none}#menuBtn[aria-expanded=true] .x{display:block}#menuBtn[aria-expanded=true] .bars{display:none}
+@media (max-width: 760px){
+  #menuBtn{display:inline-flex}
+  #sitenav{display:none !important;width:100%;flex-direction:column;padding:4px 0 8px}
+  #sitenav.open{display:flex !important}
+  #sitenav a{min-height:50px !important;font-size:17px !important;padding:0 6px !important;border-top:1px solid #E4E1DA}
+  header > div{padding:10px 16px !important}
+  header > div > a:first-child{font-size:21px !important}
+  [style*="padding: 72px 24px"],[style*="padding: 64px 24px"],[style*="padding: 48px 24px"]{padding-top:44px !important;padding-bottom:44px !important;padding-left:18px !important;padding-right:18px !important}
+  h1{font-size:38px !important}
+  h2{font-size:32px !important}
+  [style*="minmax(180px"],[style*="minmax(220px"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px !important}
+  [style*="minmax(300px"],[style*="minmax(320px"]{grid-template-columns:minmax(0,1fr) !important}
+  section,[style*="gap: 48px"]{gap:28px !important}
+}
+</style>
 </head>
 <body>
 <div style="width: 100%; min-height: 100vh; background: #FBFAF7; font-family: Inter, system-ui, sans-serif; color: #1B1F3B">
 <header style="width: 100%; border-bottom: 1px solid #E4E1DA; background: #FFFFFF">
 <div style="max-width: 1160px; margin: 0 auto; padding: 12px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
 <a href="index.html" style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 24px; color: #1B1F3B; text-decoration: none">Marceen A. Burgher</a>
-<a href="index.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #1B1F3B">Back to home</a>
+<button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sitenav"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<nav id="sitenav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 4px">
+<a href="index.html#curry" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #1B1F3B; text-decoration: none">Curry Pumpkin Pie</a>
+<a href="play/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #1B1F3B; text-decoration: none">Play with Curry</a>
+<a href="index.html#writing" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #1B1F3B; text-decoration: none">Writing &amp; Editing</a>
+<a href="index.html#about" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #1B1F3B; text-decoration: none">About</a>
+<a href="index.html#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #1B1F3B; text-decoration: none">Follow Curry</a>
+<a href="for-grown-ups.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #6B6E82; text-decoration: none">For Grown-Ups</a>
+</nav>
 </div>
 </header>
 <section style="max-width: 1160px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
@@ -156,5 +183,10 @@ a{color:#1B1F3B}a:hover{color:#B85A0E}
 </div>
 </section>
 </div>
+<script>
+(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('sitenav');if(!b||!n)return;
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');}});})();
+</script>
 </body>
 </html>
