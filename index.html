@@ -1,834 +1,194 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Marceen Burgher</title>
-  <meta name="description" content="Marceen Burgher — Founder, author, and systems builder. Writing, frameworks, and venture work." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      /* Dominant mint/lime system */
-      --mint-950:#052a1e;
-      --mint-900:#063524;
-      --mint-800:#0a4a34;
-      --mint-700:#0d6142;
-      --mint-600:#0e7a4f;
-      --mint-500:#10b86b;   /* dominant */
-      --mint-400:#22d67a;
-      --mint-300:#6ef0a9;
-      --mint-200:#bff7d6;
-      --mint-100:#e8fff2;
-
-      --blue-700:#0a4ad9;
-      --blue-600:#0b5cff;
-      --yellow-500:#ffd400;
-      --ink:#07120e;
-      --slate:#2a3a33;
-      --paper:#ffffff;
-
-      --radius-xl:28px;
-      --radius-lg:18px;
-      --radius-md:14px;
-      --shadow: 0 18px 55px rgba(7, 18, 14, .18);
-      --shadow-soft: 0 10px 30px rgba(7, 18, 14, .12);
-      --border: 1px solid rgba(7, 18, 14, .10);
-
-      --maxw: 1160px;
-      --gutter: clamp(18px, 4vw, 34px);
-    }
-
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--ink);
-      background:
-        radial-gradient(900px 500px at 80% 10%, rgba(16,184,107,.35), transparent 62%),
-        radial-gradient(700px 420px at 15% 15%, rgba(11,92,255,.12), transparent 60%),
-        linear-gradient(180deg, rgba(232,255,242,.95), var(--paper) 52%);
-    }
-
-    a{color:inherit; text-decoration:none}
-    .container{max-width:var(--maxw); margin:0 auto; padding:0 var(--gutter)}
-
-    /* Header */
-    .topbar{
-      position:sticky; top:0; z-index:20;
-      backdrop-filter: blur(12px);
-      background: rgba(255,255,255,.78);
-      border-bottom: 1px solid rgba(7,18,14,.08);
-    }
-    .nav{
-      display:flex; align-items:center; justify-content:space-between;
-      padding: 16px 0;
-      gap: 18px;
-    }
-    .brand{
-      display:flex; align-items:center; gap:10px;
-      font-weight:700;
-      letter-spacing:-0.02em;
-    }
-    .mark{
-      width: 34px; height: 34px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--mint-500), var(--blue-600));
-      box-shadow: 0 10px 25px rgba(16,184,107,.35);
-      position:relative;
-      overflow:hidden;
-    }
-    .mark:after{
-      content:"";
-      position:absolute; inset:-30%;
-      background: radial-gradient(circle at 30% 30%, rgba(255,212,0,.65), transparent 52%);
-      transform: rotate(18deg);
-    }
-
-    .navlinks{display:flex; gap: 18px; align-items:center; flex-wrap:wrap}
-    .navlinks a{
-      font-size: 14px;
-      color: rgba(7,18,14,.78);
-      padding: 10px 10px;
-      border-radius: 12px;
-    }
-    .navlinks a:hover{
-      background: rgba(16,184,107,.10);
-      color: rgba(7,18,14,.95);
-    }
-
-    .cta{
-      display:flex; gap:10px; align-items:center;
-    }
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center;
-      gap:10px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: var(--border);
-      font-weight: 600;
-      font-size: 14px;
-      color: rgba(7,18,14,.92);
-      background: rgba(255,255,255,.80);
-      box-shadow: 0 8px 20px rgba(7,18,14,.08);
-      transition: transform .12s ease, box-shadow .12s ease;
-      white-space:nowrap;
-    }
-    .btn:hover{transform: translateY(-1px); box-shadow: 0 14px 30px rgba(7,18,14,.12)}
-    .btn-primary{
-      border: none;
-      background: linear-gradient(135deg, var(--mint-500), var(--mint-400));
-      color: #062018;
-      box-shadow: 0 18px 50px rgba(16,184,107,.35);
-    }
-    .btn-primary:hover{box-shadow: 0 22px 60px rgba(16,184,107,.42)}
-
-    /* Hero */
-    .hero{padding: 60px 0 30px}
-    .hero-grid{
-      display:grid;
-      grid-template-columns: 1.25fr .9fr;
-      gap: 34px;
-      align-items:stretch;
-    }
-
-    /* Hero portrait */
-    .hero-profile{
-      display:flex;
-      align-items:flex-start;
-      gap:24px;
-    }
-    .hero-photo{
-      width:170px;
-      min-width:170px;
-      border-radius:22px;
-      overflow:hidden;
-      border:1px solid rgba(7,18,14,.10);
-      box-shadow:0 18px 40px rgba(7,18,14,.18);
-    }
-    .hero-photo img{
-      width:100%;
-      display:block;
-    }
-
-    .kicker{
-      display:inline-flex; align-items:center; gap:10px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(16,184,107,.16);
-      color: rgba(6,32,24,.92);
-      font-weight: 600;
-      font-size: 13px;
-      border: 1px solid rgba(16,184,107,.28);
-    }
-    .dot{
-      width:10px; height:10px; border-radius:99px;
-      background: var(--yellow-500);
-      box-shadow: 0 0 0 6px rgba(255,212,0,.20);
-    }
-    h1{
-      font-family: Fraunces, ui-serif, Georgia, serif;
-      font-size: clamp(36px, 4.6vw, 56px);
-      letter-spacing: -0.03em;
-      line-height: 1.02;
-      margin: 18px 0 12px;
-    }
-    .lead{
-      font-size: 16.5px;
-      line-height: 1.65;
-      color: rgba(7,18,14,.78);
-      max-width: 62ch;
-      margin: 0 0 18px;
-    }
-
-    .hero-actions{display:flex; gap: 12px; flex-wrap:wrap; margin-top: 18px}
-    .quicklinks{display:flex; gap: 14px; flex-wrap:wrap; margin-top: 18px}
-    .linkpill{
-      display:inline-flex; align-items:center; gap:10px;
-      padding: 10px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(7,18,14,.12);
-      background: rgba(255,255,255,.80);
-      color: rgba(7,18,14,.88);
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-    .linkpill:hover{border-color: rgba(16,184,107,.35)}
-    .arrow{font-weight:800; color: var(--blue-600)}
-
-    .hero-card{
-      border-radius: var(--radius-xl);
-      background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.72));
-      border: 1px solid rgba(7,18,14,.10);
-      box-shadow: var(--shadow);
-      padding: 22px;
-      position:relative;
-      overflow:hidden;
-      min-height: 320px;
-    }
-    .hero-card:before{
-      content:"";
-      position:absolute;
-      inset:-45% -40% auto auto;
-      width: 520px; height: 520px;
-      background: radial-gradient(circle at 30% 30%, rgba(16,184,107,.75), transparent 55%),
-                  radial-gradient(circle at 62% 60%, rgba(11,92,255,.22), transparent 60%),
-                  radial-gradient(circle at 20% 70%, rgba(255,212,0,.40), transparent 58%);
-      transform: rotate(-10deg);
-      filter: saturate(1.15);
-    }
-    .hero-card-inner{position:relative; z-index:1}
-    .statgrid{display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px}
-    .stat{
-      border-radius: var(--radius-lg);
-      border: 1px solid rgba(7,18,14,.10);
-      background: rgba(255,255,255,.78);
-      padding: 14px;
-      box-shadow: var(--shadow-soft);
-    }
-    .stat .label{font-size: 12px; color: rgba(7,18,14,.62); font-weight: 600}
-    .stat .value{font-size: 18px; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em}
-    .stat .note{font-size: 12px; color: rgba(7,18,14,.66); margin-top: 6px; line-height:1.35}
-
-    .mini{
-      margin-top: 14px;
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      background: rgba(6,53,36,.08);
-      border: 1px solid rgba(16,184,107,.20);
-    }
-    .mini h3{margin:0 0 6px; font-size: 14px; letter-spacing:-0.01em}
-    .mini p{margin:0; font-size: 13px; line-height: 1.55; color: rgba(7,18,14,.70)}
-
-    /* Section base */
-    section{padding: 42px 0}
-    .section-title{
-      display:flex; align-items:flex-end; justify-content:space-between;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-    .section-title h2{
-      margin:0;
-      font-size: 20px;
-      letter-spacing: -0.02em;
-    }
-    .section-title .hint{font-size: 13px; color: rgba(7,18,14,.65)}
-
-    /* Stance band */
-    .band{
-      border-radius: var(--radius-xl);
-      background: linear-gradient(135deg, rgba(16,184,107,.16), rgba(11,92,255,.10));
-      border: 1px solid rgba(7,18,14,.10);
-      padding: 22px;
-      box-shadow: var(--shadow-soft);
-    }
-    .band .quote{
-      font-family: Fraunces, ui-serif, Georgia, serif;
-      font-size: clamp(22px, 2.5vw, 30px);
-      letter-spacing:-0.02em;
-      line-height: 1.25;
-      margin:0;
-    }
-    .band .sub{
-      margin-top: 10px;
-      color: rgba(7,18,14,.72);
-      font-size: 14px;
-      line-height: 1.6;
-      max-width: 92ch;
-    }
-
-    /* Cards */
-    .cards{display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px}
-    .card{
-      border-radius: var(--radius-xl);
-      background: rgba(255,255,255,.88);
-      border: 1px solid rgba(7,18,14,.10);
-      box-shadow: var(--shadow-soft);
-      padding: 18px;
-      position:relative;
-      overflow:hidden;
-      transition: transform .12s ease, box-shadow .12s ease;
-      min-height: 160px;
-    }
-    .card:hover{transform: translateY(-2px); box-shadow: var(--shadow)}
-    .card:before{
-      content:"";
-      position:absolute;
-      inset: 0 0 auto 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--mint-500), var(--yellow-500), var(--blue-600));
-    }
-    .card h3{margin: 8px 0 8px; font-size: 16px; letter-spacing:-0.02em}
-    .card p{margin:0; color: rgba(7,18,14,.72); line-height: 1.6; font-size: 13.5px}
-    .card .go{margin-top: 14px; display:inline-flex; gap:10px; align-items:center; font-weight:700; font-size: 13.5px; color: var(--blue-600)}
-
-    /* Featured list */
-    .featured{
-      border-radius: var(--radius-xl);
-      background: rgba(255,255,255,.88);
-      border: 1px solid rgba(7,18,14,.10);
-      box-shadow: var(--shadow-soft);
-      overflow:hidden;
-    }
-    .row{
-      display:grid;
-      grid-template-columns: 140px 1fr auto;
-      gap: 16px;
-      padding: 16px 18px;
-      align-items:center;
-      border-top: 1px solid rgba(7,18,14,.08);
-    }
-    .row:first-child{border-top:none}
-    .tag{
-      display:inline-flex; align-items:center; justify-content:center;
-      padding: 8px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .02em;
-      text-transform: uppercase;
-      color: #062018;
-      background: rgba(255,212,0,.72);
-      border: 1px solid rgba(255,212,0,.55);
-      width: fit-content;
-    }
-    .title{font-weight: 800; letter-spacing:-0.02em}
-    .desc{margin-top: 4px; color: rgba(7,18,14,.70); font-size: 13.5px; line-height:1.55}
-    .row a{color: var(--blue-600); font-weight: 800; font-size: 13.5px}
-    .row a:hover{text-decoration: underline}
-
-    /* About block */
-    .about{
-      border-radius: var(--radius-xl);
-      background: linear-gradient(180deg, rgba(255,255,255,.90), rgba(232,255,242,.55));
-      border: 1px solid rgba(7,18,14,.10);
-      box-shadow: var(--shadow-soft);
-      padding: 22px;
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 18px;
-      align-items:start;
-    }
-    .about h2{margin:0 0 8px; font-size: 20px; letter-spacing:-0.02em}
-    .about p{margin:0 0 10px; color: rgba(7,18,14,.74); line-height: 1.7; font-size: 14px}
-    .about .bullets{margin: 12px 0 0; padding: 0; list-style:none; display:grid; gap:10px}
-    .about .bullets li{
-      padding: 12px;
-      border-radius: var(--radius-lg);
-      border: 1px solid rgba(7,18,14,.10);
-      background: rgba(255,255,255,.78);
-    }
-    .about .bullets .k{font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing:.06em; color: rgba(7,18,14,.62)}
-    .about .bullets .v{margin-top: 6px; font-weight: 700; letter-spacing:-0.01em}
-
-    /* Footer */
-    footer{padding: 28px 0 50px; color: rgba(7,18,14,.70)}
-    .foot{
-      display:flex; justify-content:space-between; align-items:center; gap: 18px; flex-wrap:wrap;
-      border-top: 1px solid rgba(7,18,14,.10);
-      padding-top: 18px;
-    }
-    .foot a{color: rgba(7,18,14,.78)}
-    .foot a:hover{color: rgba(7,18,14,.96); text-decoration: underline}
-    .small{font-size: 12.5px; line-height:1.45}
-
-    /* Responsive */
-    @media (max-width: 980px){
-      .hero-grid{grid-template-columns: 1fr;}
-      .about{grid-template-columns: 1fr;}
-      .cards{grid-template-columns: 1fr;}
-      .row{grid-template-columns: 1fr;}
-      .cta{display:none;}
-      .hero-profile{flex-direction:column;}
-      .hero-photo{width:190px; min-width:190px;}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marceen A. Burgher | Curry Pumpkin Pie author</title>
+<meta name="description" content="Curry Pumpkin Pie: Adventures of Curry Muffin Burgher, a children's book series by Marceen A. Burgher, plus Curry Pumpkin Pie TV and games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Fredoka:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1B1F3B}
+a{color:#1B1F3B}a:hover{color:#B85A0E}
+</style>
+<style>html{scroll-behavior:smooth}img{max-width:100%}</style>
 </head>
-
 <body>
-  <header class="topbar">
-    <div class="container">
-      <div class="nav">
-        <a class="brand" href="#top" aria-label="Home">
-          <span class="mark" aria-hidden="true"></span>
-          <span>Marceen Burgher</span>
-        </a>
+<div id="top" style="width: 100%; background: #FBFAF7; font-family: Inter, system-ui, sans-serif; color: #1B1F3B">
 
-        <nav class="navlinks" aria-label="Primary">
-          <a href="#writing">Writing</a>
-          <a href="#frameworks">Frameworks</a>
-          <a href="#venture">Venture Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
+<header style="width: 100%; border-bottom: 1px solid #E4E1DA; background: #FFFFFF">
+<div style="max-width: 1160px; margin: 0 auto; padding: 12px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<a href="#top" style="font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 24px; color: #1B1F3B; text-decoration: none">Marceen A. Burgher</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 4px">
+<a href="#curry" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #1B1F3B; text-decoration: none">Curry Pumpkin Pie</a>
+<a href="#writing" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #1B1F3B; text-decoration: none">Writing &amp; Editing</a>
+<a href="#about" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #1B1F3B; text-decoration: none">About</a>
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #1B1F3B; text-decoration: none">Follow Curry</a>
+<a href="for-grown-ups.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; color: #6B6E82; text-decoration: none">For Grown-Ups</a>
+</nav>
+</div>
+</header>
 
-        <div class="cta">
-          <a class="btn" href="#contact">Inquiries</a>
-          <a class="btn btn-primary" href="#writing">Read the Work</a>
-        </div>
-      </div>
-    </div>
-  </header>
+<div style="width: 100%; background: #E9F2FB; border-bottom: 1px solid #BDDBF7">
+<section style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B4530A">Author &amp; editor</p>
+<h1 style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 56px; line-height: 1.08; color: #214171">Meet <span style="background: #FFC93C; padding: 0 12px; border-radius: 14px">Curry</span>, the Bernedoodle who is always on the case.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #3D5373; max-width: 560px">I write the Curry Pumpkin Pie adventures for children, and I help other writers bring their books to life.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#curry" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #FFC93C; color: #214171; font-weight: 600; text-decoration: none">Meet Curry</a>
+<a href="#writing" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #214171; color: #214171; font-weight: 600; text-decoration: none">Writing &amp; editing</a>
+</div>
+</div>
+<div style="flex: 0 1 320px; width: 320px; max-width: 100%; position: relative"><img src="images/snowflakes.jpg" alt="Cover of Snowflakes, a Curry Pumpkin Pie book" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 16px; display: block; transform: rotate(2deg); box-shadow: 0 16px 36px rgba(33,65,113,0.25); border: 6px solid #FFFFFF"><div style="position: absolute; top: -22px; left: -26px"><svg aria-hidden="true" width="64" height="48" viewBox="0 0 64 48"><path d="M32 22 C26 6 6 0 4 10 C2 20 16 24 30 24 C16 26 8 36 14 44 C20 50 30 36 32 26 C34 36 44 50 50 44 C56 36 48 26 34 24 C48 24 62 20 60 10 C58 0 38 6 32 22 Z" fill="#F28C28"></path><path d="M32 14 L32 38" stroke="#214171" stroke-width="3" stroke-linecap="round"></path></svg></div></div>
+</section>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="hero-profile">
-              <div class="hero-photo">
-                <img src="MarProfPic1.png" alt="Marceen Burgher">
-              </div>
+</div>
 
-              <div>
-                <div class="kicker">
-                  <span class="dot" aria-hidden="true"></span>
-                  Founder • Author • Systems Builder
-                </div>
+<section id="curry" style="width: 100%; background: #FFF3CC; border-bottom: 1px solid #F6D97A">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B4530A">Children&#8217;s series</p>
+<h2 style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 44px; line-height: 1.1; color: #214171"><span style="color: #B4530A">Curry Pumpkin Pie:</span> Adventures of Curry Muffin Burgher</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3D5373">Curry is a curly, tri-color Bernedoodle who is always ready to play and always on the case. Ten books in all: three to read today and seven on the way.</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://www.youtube.com/@CurryPumpkinPieTV" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #C62828; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>Watch Curry Pumpkin Pie TV</a>
+<a href="play/" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #FFC93C; color: #214171; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="7" y1="10" x2="7" y2="14"></line><line x1="5" y1="12" x2="9" y2="12"></line><circle cx="16" cy="11" r="1"></circle><circle cx="18" cy="13" r="1"></circle></svg>Play with Curry</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 14px; font-weight: 500; color: #3D5373">Parents, follow Curry:</span>
+<a href="https://www.tiktok.com/@currymuffinpuppy" aria-label="Curry on TikTok, @currymuffinpuppy" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid #F6D97A; color: #214171; font-size: 14px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.5 2.6 2.4 4.5 5 5"></path></svg>TikTok</a>
+<a href="https://www.instagram.com/currymuffinpuppy" aria-label="Curry on Instagram, @currymuffinpuppy" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid #F6D97A; color: #214171; font-size: 14px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>Instagram</a>
+</div>
+</div>
+</div>
 
-                <h1>I build systems that help people stop surviving and start functioning.</h1>
+<h3 style="margin: 8px 0 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 26px; color: #214171">Read them now</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/snowflakes.jpg" alt="Cover of Snowflakes" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #1B5E20; background: #E3F2E5; padding: 4px 10px; border-radius: 999px">On Amazon</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">Snowflakes</p>
+<a href="https://www.amazon.com/dp/B0H4YTG1ZY" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #214171; color: #FFFFFF; font-weight: 600; font-size: 14px; text-decoration: none">Buy on Amazon</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/golden-curtain.jpg" alt="Cover of The Golden Curtain" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #1B5E20; background: #E3F2E5; padding: 4px 10px; border-radius: 999px">On Amazon</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">The Golden Curtain</p>
+<a href="https://www.amazon.com/dp/B0GMXGCB8X" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #214171; color: #FFFFFF; font-weight: 600; font-size: 14px; text-decoration: none">Buy on Amazon</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/blue-guitar.jpg" alt="Cover of The Case of the Blue Guitar" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #1B5E20; background: #E3F2E5; padding: 4px 10px; border-radius: 999px">On Amazon</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">The Case of the Blue Guitar</p>
+<a href="https://www.amazon.com/dp/1072075288" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #214171; color: #FFFFFF; font-weight: 600; font-size: 14px; text-decoration: none">Buy on Amazon</a>
+</div>
+</div>
 
-                <p class="lead">
-                  My work spans writing, decision frameworks, and venture-building across HR, compliance,
-                  workforce intelligence, and automation. The through-line is practical: clarity becomes protection.
-                </p>
-              </div>
-            </div>
+<h3 style="margin: 16px 0 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 26px; color: #214171">Coming soon</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/homecoming.jpg" alt="Cover of Homecoming" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #214171; background: #BDDBF7; padding: 4px 10px; border-radius: 999px">Coming soon</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">Homecoming</p>
 
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#work">Explore Writing</a>
-              <a class="btn" href="#about">About Marceen</a>
-              <a class="btn" href="#contact">Request a Conversation</a>
-            </div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/big-adventure.jpg" alt="Cover of The Big Adventure" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #214171; background: #BDDBF7; padding: 4px 10px; border-radius: 999px">Coming soon</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">The Big Adventure</p>
 
-            <div class="quicklinks" aria-label="Quick links">
-              <a class="linkpill" href="#frameworks">Frameworks: S.I.G.H.™, T.I.C.K.™, NOVA™ <span class="arrow">→</span></a>
-              <a class="linkpill" href="#venture">Founder Work: SkillVantage <span class="arrow">→</span></a>
-              <a class="linkpill" href="#work">Books & Writing <span class="arrow">→</span></a>
-            </div>
-          </div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/inside-the-shoe.jpg" alt="Cover of Inside the Shoe" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #214171; background: #BDDBF7; padding: 4px 10px; border-radius: 999px">Coming soon</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">Inside the Shoe</p>
 
-          <aside class="hero-card" aria-label="At a glance">
-            <div class="hero-card-inner">
-              <h2 style="margin:0; font-size:16px; letter-spacing:-0.02em;">At a glance</h2>
-              <p style="margin:8px 0 0; color: rgba(7,18,14,.70); font-size:13.5px; line-height:1.55;">
-                A curated home for my writing, frameworks, and venture work—built for readers, partners, and teams who value clear thinking and operational credibility.
-              </p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/teddy-bears.jpg" alt="Cover of The Mystery of the Two Little Teddy Bears" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #214171; background: #BDDBF7; padding: 4px 10px; border-radius: 999px">Coming soon</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">The Mystery of the Two Little Teddy Bears</p>
 
-              <div class="statgrid" style="margin-top:14px;">
-                <div class="stat">
-                  <div class="label">Focus</div>
-                  <div class="value">Systems + Truth</div>
-                  <div class="note">Practical frameworks and applied strategy.</div>
-                </div>
-                <div class="stat">
-                  <div class="label">Workstreams</div>
-                  <div class="value">Writing • Venture</div>
-                  <div class="note">Human behavior + operational delivery.</div>
-                </div>
-                <div class="stat">
-                  <div class="label">Signature</div>
-                  <div class="value">Clarity</div>
-                  <div class="note">Decisions that are clean and defensible.</div>
-                </div>
-                <div class="stat">
-                  <div class="label">Approach</div>
-                  <div class="value">Governance</div>
-                  <div class="note">Structure that holds under pressure.</div>
-                </div>
-              </div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/presidential-paws.jpg" alt="Cover of Presidential Paws: Curry &amp; Higgy&#8217;s Capital Adventure" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #214171; background: #BDDBF7; padding: 4px 10px; border-radius: 999px">Coming soon</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">Presidential Paws: Curry &amp; Higgy&#8217;s Capital Adventure</p>
 
-              <div class="mini">
-                <h3>For speaking, writing, or venture conversations</h3>
-                <p>Use the button below to send a message directly.</p>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/something-fishy.jpg" alt="Cover of Something Fishy at the Pier" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #214171; background: #BDDBF7; padding: 4px 10px; border-radius: 999px">Coming soon</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">Something Fishy at the Pier</p>
 
-    <!-- STANCE BAND -->
-    <section>
-      <div class="container">
-        <div class="band">
-          <p class="quote">I don’t romanticize chaos. I study it—and build structure where truth is required to survive.</p>
-          <p class="sub">
-            This site is a professional archive of my work: writing that names patterns, frameworks that support sound decisions, and venture-building rooted in compliance, governance, and measurable outcomes.
-          </p>
-        </div>
-      </div>
-    </section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<img src="images/christmas-paws.jpg" alt="Cover of Christmas Paws: A Very Curry Christmas" style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 8px 20px rgba(33,65,113,0.22); border: 4px solid #FFFFFF; box-sizing: border-box">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #214171; background: #BDDBF7; padding: 4px 10px; border-radius: 999px">November 2027</span>
+<p style="margin: 0; font-family: Fredoka, Inter, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.3; color: #214171">Christmas Paws: A Very Curry Christmas</p>
 
-    <!-- PATH CARDS -->
-    <section id="writing">
-      <div class="container">
-        <div class="section-title">
-          <h2>Explore the work</h2>
-          <div class="hint">Start where you are: reader, builder, or partner.</div>
-        </div>
+</div>
+</div>
+</div>
+</section>
 
-        <div class="cards">
-          <a class="card" href="#work" aria-label="Writing">
-            <h3>Writing</h3>
-            <p>Books, excerpts, and essays on power, boundaries, decision fatigue, and repair—written with precision and practical application.</p>
-            <span class="go">Explore writing <span class="arrow">→</span></span>
-          </a>
 
-          <a class="card" href="#frameworks" aria-label="Frameworks">
-            <h3>Frameworks</h3>
-            <p>Decision models such as S.I.G.H.™ that connect self-awareness, regulation, and action—built for real-life use, not theory.</p>
-            <span class="go">Explore frameworks <span class="arrow">→</span></span>
-          </a>
+<section id="writing" style="width: 100%; background: #F3F1EC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B85A0E">Work with me</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.1">Writing &amp; Editing</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4D63">I&#8217;ve written, designed and published my own books. I can help you do the same.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E4E1DA">
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 21px; color: #1B1F3B">Writing</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4D63">Nonfiction, poetry, fiction and children&#8217;s books, from first idea to finished manuscript.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E4E1DA">
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 21px; color: #1B1F3B">Editing</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4D63">Manuscripts, workbooks and guides, edited for clarity and flow.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E4E1DA">
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 21px; color: #1B1F3B">Self-publishing help</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4D63">Layout, covers and getting your book onto Amazon, the same way I publish my own.</p>
+</div>
+</div>
+</div>
+</section>
 
-          <a class="card" href="#venture" aria-label="Venture work">
-            <h3>Venture Work</h3>
-            <p>Founder work blending HR-tech, compliance, workforce intelligence, and automation—built for environments where failure is not acceptable.</p>
-            <span class="go">Explore venture work <span class="arrow">→</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
+<section id="about" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<img src="images/marceen.jpg" alt="Marceen A. Burgher" style="width: 260px; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; display: block">
+<div>
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B85A0E">About</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.1">Marceen A. Burgher</h2>
+</div>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; font-size: 18px; line-height: 1.65; color: #33364C">
+<p style="margin: 0">Marceen Antinette Burgher is a Jamaican-born author and the creator of the Curry Pumpkin Pie children&#8217;s series. A background in graphic and documentation design means she shapes her books inside and out.</p>
+<p style="margin: 0">The real Curry is her Bernedoodle, Curry Muffin Burgher. His everyday adventures became a ten-book series and a cartoon on Curry Pumpkin Pie TV.</p>
+</div>
+</section>
 
-    <!-- FEATURED LIST -->
-    <section id="featured">
-      <div class="container">
-        <div class="section-title">
-          <h2>Featured</h2>
-          <div class="hint">A concise snapshot of what’s active and relevant.</div>
-        </div>
+<section id="contact" style="width: 100%; background: #1B1F3B; color: #FFFFFF">
+<div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #FFFFFF">Keep up with Curry</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D9DAE6">New books, cartoons and games are on the way.</p>
+</div>
+<a href="https://www.youtube.com/@CurryPumpkinPieTV" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: #F2A33A; color: #1B1F3B; font-weight: 600; text-decoration: none">Watch Curry Pumpkin Pie TV</a>
+</div>
+<div style="max-width: 1160px; margin: 0 auto; padding: 20px 24px 32px; box-sizing: border-box; border-top: 1px solid #34385A; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #B9BBCF">
+<span>&#169; 2026 Marceen A. Burgher. All rights reserved.</span>
+<a href="#top" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF">Back to top</a>
+</div>
+</section>
 
-        <div class="featured" role="list">
-          <div class="row" role="listitem">
-            <div><span class="tag">Book</span></div>
-            <div>
-              <div class="title">Patterns, Pain, and Power™</div>
-              <div class="desc">A non-fiction, real-events-based self-help work focused on relationship fatigue, boundaries, and reclaiming decision integrity.</div>
-            </div>
-            <div><a href="#contact">Request an excerpt →</a></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Framework</span></div>
-            <div>
-              <div class="title">S.I.G.H.™</div>
-              <div class="desc">Self-awareness • Integrity with self • Gearing up to make the right decision • Honesty with self.</div>
-            </div>
-            <div><a href="#frameworks">View →</a></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Venture</span></div>
-            <div>
-              <div class="title">SkillVantage (Founder Work)</div>
-              <div class="desc">An HR-tech and services ecosystem that centers governance, compliance visibility, and talent intelligence—powered by applied automation.</div>
-            </div>
-            <div><a href="#venture">See venture notes →</a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SELECTED WORKS (LANDSCAPE, AFTER FEATURED) -->
-    <section id="work">
-      <div class="container">
-        <div class="section-title">
-          <h2>Selected Works</h2>
-          <div class="hint">Published and upcoming writing across genres.</div>
-        </div>
-
-        <div class="featured" role="list">
-          <div class="row" role="listitem">
-            <div><span class="tag">Published</span></div>
-            <div><div class="title">Patterns, Pain, and Power™: A Woman’s Guide to Choosing Herself</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Published</span></div>
-            <div>
-              <div class="title">The Unavailable Guy Detox Guide™</div>
-              <div class="desc">Supplemental Workbook to Patterns, Pain, and Power</div>
-            </div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Published</span></div>
-            <div><div class="title">Heaven Knows</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Published</span></div>
-            <div><div class="title">Pentameters and Verses: Finding My Voice and Solace in Writing</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Soon</span></div>
-            <div><div class="title">Monster in Me</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Soon</span></div>
-            <div><div class="title">Music Notes That Healed Me</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Children's Book Series Title</span></div>
-            <div><div class="title">Curry Pumpkin Pie™: Adventures of Curry Muffin Burgher (AoCMB)</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">AoCMB Children Series</span></div>
-            <div><div class="title">The Case of The Blue Guitar</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">AoCMB Children Series</span></div>
-            <div><div class="title">The Golden Curtain</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Soon</span></div>
-            <div><div class="title">AoCMB Inside the Shoe</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Soon</span></div>
-            <div><div class="title">AoCMB Snowflakes</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Soon</span></div>
-            <div><div class="title">AoCMB The Big Adventure</div></div>
-            <div></div>
-          </div>
-
-          <div class="row" role="listitem">
-            <div><span class="tag">Soon</span></div>
-            <div><div class="title">AoCMB The Mystery of The Two Little Teddy Bears</div></div>
-            <div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FRAMEWORKS (NO LINKS) -->
-    <section id="frameworks">
-      <div class="container">
-        <div class="section-title">
-          <h2>Frameworks</h2>
-          <div class="hint">A practical library—built to be used.</div>
-        </div>
-
-        <div class="cards">
-          <div class="card" role="article" aria-label="S.I.G.H.™">
-            <h3>S.I.G.H.™</h3>
-            <p><strong>S</strong>elf-awareness • <strong>I</strong>ntegrity with self • <strong>G</strong>earing up to make the right decision • <strong>H</strong>onesty with self.</p>
-          </div>
-
-          <div class="card" role="article" aria-label="T.I.C.K.™">
-            <h3>T.I.C.K.™</h3>
-            <p><strong>T</strong>rust • <strong>I</strong>ntegrity • <strong>C</strong>ommunication • <strong>K</strong>nowledge.</p>
-          </div>
-
-          <div class="card" role="article" aria-label="NOVA™">
-            <h3>NOVA™</h3>
-            <p>A structured transformation approach used across coaching and operational systems to move from insight to execution with accountability.</p>
-            <p style="margin-top:10px; font-size:13px; color: rgba(7,18,14,.72)"><strong>Contributors:</strong> Marceen Burgher and Geeta Trikha</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VENTURE -->
-    <section id="venture">
-      <div class="container">
-        <div class="section-title">
-          <h2>Venture Work</h2>
-          <div class="hint">Founder work across enterprise and civic systems.</div>
-        </div>
-
-        <div class="band">
-          <p class="quote" style="font-size:22px">Founder work: SkillVantage + Nutmeg Project</p>
-          <p class="sub">
-            SkillVantage focuses on AI-enabled talent intelligence systems including a Talent Database, Social Network Intelligence, a Coaching Platform, a Learning Management System (LMS), and an AI-Powered Emergency Management Preparedness Scorecard.
-            Nutmeg Project is a hybrid civic and social-impact spice initiative. A movement that does not sacrifice cultural flavor with the quest for healthy cooking.
-          </p>
-
-          <div class="mini" style="margin-top:14px; background: rgba(255,255,255,.78); border: 1px solid rgba(7,18,14,.10);">
-            <h3 style="margin:0 0 6px; font-size:14px; letter-spacing:-0.01em;">SkillVantage Enterprise (HR AI Tech Firm)</h3>
-            <p style="margin:0; font-size:13px; line-height:1.55; color: rgba(7,18,14,.70)">
-              An initiative focused on an AI-enabled talent intelligence ecosystem (Human Resources (HR) Tech Products), a command center service approach (HR Service) and Information Technology (IT) service.
-            </p>
-            <div style="margin-top:10px;">
-              <a class="btn" href="https://skillvantageenterprise.com" target="_blank" rel="noopener">Visit SkillVantageEnterprise.com</a>
-            </div>
-          </div>
-
-          <div class="mini" style="margin-top:14px; background: rgba(255,255,255,.78); border: 1px solid rgba(7,18,14,.10);">
-            <h3 style="margin:0 0 6px; font-size:14px; letter-spacing:-0.01em;">Nutmeg Project (Hybrid: Civic + Social Impact)</h3>
-            <p style="margin:0; font-size:13px; line-height:1.55; color: rgba(7,18,14,.70)">
-              A spice initiative born out of one simple project - health-based spices with natural ingredients you can pronounce. While not FDA approved - the goal was to find the root cause of my ailments, normalize hypertension, fight allergies and reduce the risk of diabetes, while doing it in a socially responsible way - with organic whole spices, carefully blended to reduce health risks without sacrificing taste. Staying true to Jamaican roots and culture, spices are named accordingly.
-            </p>
-            <div style="margin-top:10px;">
-              <a class="btn" href="https://nutmegproject.com" target="_blank" rel="noopener">Visit NutmegProject.com</a>
-            </div>
-          </div>
-
-          <div class="hero-actions" style="margin-top:14px">
-            <a class="btn btn-primary" href="#contact">Discuss a partnership</a>
-            <a class="btn" href="#contact">Speaking / panels</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="container">
-        <div class="section-title">
-          <h2>About</h2>
-          <div class="hint">Strategic thought leadership + applied execution.</div>
-        </div>
-
-        <div class="about">
-          <div>
-            <h2>Marceen A. Burgher, MBA, MHRM</h2>
-
-            <p>
-              Marceen A. Burgher, MBA, MHRM is a strategic thought leader and founder building AI-enabled talent intelligence systems designed to hold under pressure. Her work integrates behavioral science, human-centered data, and operational governance to reduce ambiguity and strengthen decision integrity across organizations.
-            </p>
-
-            <p>
-              As Founder &amp; CEO of SkillVantage Enterprise, she is developing an AI product ecosystem rooted in Talent Intelligence—advancing SkillVantage’s mission to disrupt traditional HR models. This ecosystem includes an AI-powered Talent Database, Social Network Intelligence, a Coaching Platform, and a Learning Management System (LMS), serving as a blueprint for the next generation of workforce transformation. Complementing this work is her development of an AI-Powered Emergency Management Preparedness Scorecard, a dashboard designed to improve workforce readiness, compliance visibility, and operational resilience.
-            </p>
-
-            <p>
-              Her current research includes <strong>THE FUTURE OF TALENT INTELLIGENCE: A SkillVantage White Paper: How AI, Behavioral Science, and Human-Centered Data Will Redefine Workforces by 2030 and Beyond</strong>. She also advises small businesses and hybrid initiatives on execution-ready operational and business plans, aligning strategy, delivery, and capital readiness. Her IP roadmap includes patent-supported innovations such as SkillVantage’s Talent Intelligence AI, <strong>Cenna™</strong>, and related automation frameworks.
-            </p>
-
-            <p>
-              Marceen’s leadership and design approach are reinforced by her Working Genius in Discernment and Galvanizing, alongside CliftonStrengths in Achiever, Learner, Strategic, Responsibility, and Command—reflecting her role as a driving force behind intelligent talent strategy and applied automation.
-            </p>
-
-            <a class="btn" href="#contact" style="margin-top:6px">Contact / Inquiries</a>
-          </div>
-
-          <ul class="bullets" aria-label="Highlights">
-            <li>
-              <div class="k">Current Research</div>
-              <div class="v">THE FUTURE OF TALENT INTELLIGENCE (SkillVantage White Paper)</div>
-            </li>
-            <li>
-              <div class="k">AI Product Ecosystem</div>
-              <div class="v">Talent Database • Social Network Intelligence • Coaching Platform • LMS • AI Preparedness Scorecard</div>
-            </li>
-            <li>
-              <div class="k">IP Roadmap</div>
-              <div class="v">Cenna™ and related automation frameworks</div>
-            </li>
-            <li>
-              <div class="k">Assessments</div>
-              <div class="v">Working Genius: Discernment, Galvanizing • CliftonStrengths: Achiever, Learner, Strategic, Responsibility, Command</div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="container">
-        <div class="section-title">
-          <h2>Contact</h2>
-          <div class="hint">Direct inquiries</div>
-        </div>
-
-        <div class="band">
-          <p class="quote" style="font-size:22px">Contact Marceen Burgher</p>
-          <p class="sub">
-            For writing, speaking, advisory, or venture-related inquiries, use the button below. Messages are delivered directly.
-          </p>
-          <div class="hero-actions" style="margin-top:14px">
-            <a class="btn btn-primary" href="mailto:marceen.burgher@skillvantageenterprise.com">Send a message</a>
-            <a class="btn" href="#top">Return to top</a>
-            <a class="btn" href="#about">Read About</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="foot">
-        <div class="small">© <span id="y"></span> Marceen Burgher • All original works and frameworks reserved.</div>
-        <div class="small">
-          <a href="#writing">Writing</a> · <a href="#frameworks">Frameworks</a> · <a href="#venture">Venture Work</a> · <a href="#contact">Contact</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
+</div>
 </body>
 </html>
-
-
-
-
