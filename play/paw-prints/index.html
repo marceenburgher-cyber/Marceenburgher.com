@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Count the Paw Prints | Play with Curry</title>
+<meta name="description" content="Curry ran through the snow. Tap each paw print and count along!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/games.css">
+<style>
+.field{position:relative;width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#DDEBFA 0%,#F7FBFF 55%,#fff 100%);touch-action:manipulation}
+.field svg.drift{position:absolute;left:0;bottom:0;width:100%;height:45%}
+.paw{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r));border:0;background:none;padding:0;cursor:pointer;transition:transform .2s}
+.paw svg{width:100%;height:100%;fill:#2B3550;transition:fill .2s}
+.paw.on svg{fill:var(--orange)}
+.paw.on{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.12)}
+.paw .n{position:absolute;right:-8%;top:-8%;min-width:30px;height:30px;border-radius:15px;background:var(--yellow);color:var(--navy);font-weight:600;font-size:17px;display:none;align-items:center;justify-content:center;transform:rotate(calc(var(--r) * -1))}
+.paw.on .n{display:flex}
+.answers{display:none;gap:12px;justify-content:center;margin-top:12px}
+.answers.show{display:flex}
+.answers button{width:76px;height:76px;border-radius:50%;font-size:34px;padding:0}
+.counter{font-size:22px}
+</style>
+</head>
+<body>
+<div class="bar"><a class="back" href="../">&larr; All games</a><button class="iconbtn" id="mute" aria-label="Turn sound off">🔊</button></div>
+<main class="wrap">
+<p class="kicker">Curry's Snowflakes Game</p>
+<h1>Count the Paw Prints</h1>
+<p class="lead">Curry ran through the snow. Tap each paw print and count along!</p>
+
+<div class="card">
+  <div class="field" id="field" aria-label="Snowy field with paw prints">
+    <svg class="drift" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C60 20 120 60 200 40 C280 20 340 55 400 35 L400 120 L0 120 Z" fill="#fff"/></svg>
+  </div>
+  <div class="status" id="status" aria-live="polite">Tap each paw print to count it!</div>
+  <div class="answers" id="answers"></div>
+  <div class="row" style="margin-top:8px"><button class="btn ghost" id="reset">Start over</button></div>
+</div>
+
+<p class="parents">For grown-ups: this game comes from Curry's book <a href="https://www.amazon.com/dp/B0H4YTG1ZY">Snowflakes</a>.</p>
+</main>
+<script src="../assets/games.js"></script>
+<script>
+
+var PAW='<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="20"/><ellipse cx="22" cy="40" rx="10" ry="13"/><ellipse cx="40" cy="24" rx="10" ry="13"/><ellipse cx="60" cy="24" rx="10" ry="13"/><ellipse cx="78" cy="40" rx="10" ry="13"/></svg>';
+var field=document.getElementById('field'),status=document.getElementById('status'),answers=document.getElementById('answers');
+var round=0,total=0,counted=0;
+var NAMES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+function place(n){ var pts=[],tries=0; while(pts.length<n&&tries<4000){tries++; var x=10+Math.random()*80,y=12+Math.random()*76; if(pts.every(function(p){return Math.hypot((p.x-x)*1.33,p.y-y)>17;}))pts.push({x:x,y:y});} return pts; }
+function start(){
+  field.querySelectorAll('.paw').forEach(function(p){p.remove();});
+  answers.classList.remove('show'); answers.innerHTML='';
+  total = round===0 ? 9 : 5+Math.floor(Math.random()*8); counted=0;
+  place(total).forEach(function(p,i){ var b=document.createElement('button'); b.className='paw'; b.style.left=p.x+'%'; b.style.top=p.y+'%';
+    b.style.setProperty('--r',(Math.random()*60-30).toFixed(0)+'deg'); b.setAttribute('aria-label','Paw print'); b.innerHTML=PAW+'<span class="n"></span>';
+    b.style.opacity=0; b.style.transition='opacity .3s, transform .2s'; setTimeout(function(){b.style.opacity=1;Curry.sfx.step();},120*i);
+    b.onclick=function(){ if(b.classList.contains('on'))return; counted++; b.classList.add('on'); b.querySelector('.n').textContent=counted;
+      Curry.sfx.tap(counted); Curry.say(String(counted)); status.textContent=counted+'…';
+      if(counted===total)setTimeout(ask,700); };
+    field.appendChild(b); });
+  status.textContent='Tap each paw print to count it!';
+}
+function ask(){
+  status.textContent='How many paw prints did Curry make?';
+  Curry.say('How many paw prints did Curry make?');
+  var opts=[total]; while(opts.length<3){var v=total+[-2,-1,1,2][Math.floor(Math.random()*4)]; if(v>0&&opts.indexOf(v)<0)opts.push(v);} Curry.shuffle(opts);
+  answers.innerHTML=''; opts.forEach(function(v){ var b=document.createElement('button'); b.className='btn'; b.textContent=v; b.setAttribute('aria-label',String(v));
+    b.onclick=function(){ if(v===total){ Curry.sfx.ding(); round++; Curry.win({title:total+' paw prints!',text:'Great counting! Curry left those tracks in the snow.',say:total+' paw prints! Great counting!',again:'Count more paws',onAgain:start}); }
+      else { Curry.sfx.oops(); Curry.bump(b,'shake'); status.textContent='So close! Look at the numbers on the paws.'; } };
+    answers.appendChild(b); });
+  answers.classList.add('show');
+}
+document.getElementById('reset').onclick=start;
+start();
+
+</script>
+</body>
+</html>
