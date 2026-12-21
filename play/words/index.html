@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curry's Winter Word Search | Play with Curry</title>
+<meta name="description" content="Find the winter words from the Snowflakes book. A grown-up can help!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/games.css">
+<style>
+.ws{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start}
+.grid{display:grid;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;width:min(100%,520px)}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:clamp(14px,4.2vw,24px);border-radius:8px;background:#F2F7FD;color:var(--navy);transition:background .15s,transform .15s}
+.cell.sel{background:var(--yellow);transform:scale(1.08)}
+.cell.found{color:#fff}
+.list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px;list-style:none;padding:0;margin:0}
+.list li{padding:4px 12px;border-radius:999px;background:#F2F7FD;font-weight:500;font-size:17px}
+.list li.done{text-decoration:line-through;color:#fff}
+.lvl{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+.lvl button{min-height:40px;font-size:16px;padding:0 16px}
+.lvl button[aria-pressed=true]{background:var(--orange);color:#fff;box-shadow:0 4px 0 #B8640F}
+</style>
+</head>
+<body>
+<div class="bar"><a class="back" href="../">&larr; All games</a><button class="iconbtn" id="mute" aria-label="Turn sound off">🔊</button></div>
+<main class="wrap">
+<p class="kicker">Curry's Snowflakes Game</p>
+<h1>Curry's Winter Word Search</h1>
+<p class="lead">Find the winter words from the Snowflakes book. A grown-up can help!</p>
+
+<div class="card">
+  <div class="lvl" role="group" aria-label="How many words">
+    <button class="btn ghost" data-m="easy">8 words</button><button class="btn ghost" data-m="all">All 15 words</button>
+  </div>
+  <div class="ws">
+    <div class="grid" id="grid" aria-label="Letter grid. Drag across letters to find a word."></div>
+    <ul class="list" id="list"></ul>
+  </div>
+  <div class="status" id="status" aria-live="polite">Drag your finger across the letters to find a word.</div>
+</div>
+
+<p class="parents">For grown-ups: this game comes from Curry's book <a href="https://www.amazon.com/dp/B0H4YTG1ZY">Snowflakes</a>.</p>
+</main>
+<script src="../assets/games.js"></script>
+<script>
+
+var WORDS=['CURRY','SNOW','MARK','MOMMY','PAWS','HOME','BIKE','MITTEN','PANCAKES','SLED','PINECONE','SNOWMAN','COCOA','ADVENTURE','BERNEDOODLE'];
+var COLORS=['#F28C28','#5AA9E6','#E74C6F','#2EAD6B','#8E6BD8','#214171','#D9A21A','#16A3A3'];
+var gridEl=document.getElementById('grid'),listEl=document.getElementById('list'),status=document.getElementById('status');
+var N,G,words,placed,cellsEl,sel=[],start=null,mode='easy',foundN=0;
+function build(){
+  var pool = mode==='easy' ? Curry.shuffle(WORDS.filter(function(w){return w.length<=8;})).slice(0,8) : WORDS.slice();
+  var dirs = mode==='easy' ? [[1,0],[0,1]] : [[1,0],[0,1],[1,1],[1,-1]];
+  N = mode==='easy' ? 9 : 12;
+  for(var attempt=0;attempt<200;attempt++){
+    G=[];for(var y=0;y<N;y++){G.push([]);for(var x=0;x<N;x++)G[y].push('');}
+    placed=[]; var ok=true;
+    pool.slice().sort(function(a,b){return b.length-a.length;}).forEach(function(w){ if(!ok)return; var done=false;
+      for(var t=0;t<400&&!done;t++){ var d=dirs[Math.floor(Math.random()*dirs.length)],x=Math.floor(Math.random()*N),y=Math.floor(Math.random()*N);
+        var ex=x+d[0]*(w.length-1),ey=y+d[1]*(w.length-1); if(ex<0||ex>=N||ey<0||ey>=N)continue;
+        var fits=true; for(var i=0;i<w.length;i++){var c=G[y+d[1]*i][x+d[0]*i]; if(c&&c!==w[i]){fits=false;break;}}
+        if(!fits)continue; var cells=[]; for(i=0;i<w.length;i++){G[y+d[1]*i][x+d[0]*i]=w[i];cells.push((y+d[1]*i)*N+x+d[0]*i);} placed.push({w:w,cells:cells,f:false}); done=true; }
+      if(!done)ok=false; });
+    if(ok)break; }
+  var AB='ABCDEFGHIKLMNOPRSTUWY';
+  gridEl.style.gridTemplateColumns='repeat('+N+',1fr)'; gridEl.innerHTML=''; cellsEl=[];
+  for(var y2=0;y2<N;y2++)for(var x2=0;x2<N;x2++){ var ch=G[y2][x2]||AB[Math.floor(Math.random()*AB.length)]; var c=document.createElement('div'); c.className='cell'; c.textContent=ch; c.dataset.i=y2*N+x2; gridEl.appendChild(c); cellsEl.push(c); }
+  words=placed; foundN=0;
+  listEl.innerHTML=words.map(function(p,i){return '<li id="w'+i+'">'+p.w+'</li>';}).join('');
+  status.textContent='Drag your finger across the letters to find a word.';
+  document.querySelectorAll('.lvl button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode);});
+}
+function idxAt(e){ var el=document.elementFromPoint(e.clientX,e.clientY); return el&&el.classList.contains('cell')?+el.dataset.i:null; }
+function line(a,b){ var ax=a%N,ay=Math.floor(a/N),bx=b%N,by=Math.floor(b/N),dx=bx-ax,dy=by-ay;
+  var steps=Math.max(Math.abs(dx),Math.abs(dy)); if(!steps)return [a];
+  if(!(dx===0||dy===0||Math.abs(dx)===Math.abs(dy))){ /* snap to nearest straight line */
+    if(Math.abs(dx)>Math.abs(dy)*2){dy=0;} else if(Math.abs(dy)>Math.abs(dx)*2){dx=0;} else {var m=Math.min(Math.abs(dx),Math.abs(dy));dx=Math.sign(dx)*m;dy=Math.sign(dy)*m;} steps=Math.max(Math.abs(dx),Math.abs(dy)); }
+  var sx=Math.sign(dx),sy=Math.sign(dy),out=[]; for(var i=0;i<=steps;i++)out.push((ay+sy*i)*N+ax+sx*i); return out; }
+function paint(){ cellsEl.forEach(function(c){c.classList.remove('sel');}); sel.forEach(function(i){cellsEl[i].classList.add('sel');}); }
+gridEl.addEventListener('pointerdown',function(e){ var i=idxAt(e); if(i===null)return; gridEl.setPointerCapture(e.pointerId); start=i; sel=[i]; paint(); Curry.sfx.step(); });
+gridEl.addEventListener('pointermove',function(e){ if(start===null)return; var i=idxAt(e); if(i===null)return; var l=line(start,i); if(l.length!==sel.length)Curry.sfx.step(); sel=l; paint(); });
+function finish(){ if(start===null)return; var s=sel.map(function(i){return cellsEl[i].textContent;}).join(''), r=s.split('').reverse().join('');
+  var hit=null; words.forEach(function(p){ if(p.f||hit)return; var a=p.cells.join(','),b=sel.join(','),c=sel.slice().reverse().join(','); if(a===b||a===c)hit=p; });
+  if(!hit) words.forEach(function(p){ if(!p.f&&!hit&&(p.w===s||p.w===r)&&sel.length===p.w.length)hit=p; });
+  if(hit){ hit.f=true; foundN++; var col=COLORS[(foundN-1)%COLORS.length];
+    sel.forEach(function(i,k){ var c=cellsEl[i]; setTimeout(function(){c.style.background=col;c.classList.add('found');Curry.bump(c,'pop');},k*40); });
+    var li=document.getElementById('w'+words.indexOf(hit)); li.classList.add('done'); li.style.background=col;
+    Curry.sfx.ding(); Curry.say(hit.w.toLowerCase());
+    var left=words.length-foundN; status.textContent=left?('You found '+hit.w+'! '+left+' to go.'):'You found every word!';
+    if(!left)setTimeout(function(){Curry.win({title:'Word wizard!',text:'You found all '+words.length+' winter words from Snowflakes.',say:'You found every word!',again:'New puzzle',onAgain:build});},700); }
+  else if(sel.length>1){ Curry.sfx.oops(); }
+  start=null; sel=[]; paint(); }
+gridEl.addEventListener('pointerup',finish); gridEl.addEventListener('pointercancel',finish);
+document.querySelectorAll('.lvl button').forEach(function(b){ b.onclick=function(){mode=b.dataset.m;build();}; });
+build();
+
+</script>
+</body>
+</html>
