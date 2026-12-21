@@ -49,7 +49,7 @@
 function bird(c){return '<g><ellipse cx="0" cy="0" rx="18" ry="13" fill="'+c+'"/><circle cx="14" cy="-10" r="9" fill="'+c+'"/><path d="M22 -10 L30 -7 L22 -5Z" fill="#F2A33A"/><circle cx="16" cy="-12" r="2" fill="#111"/><path d="M-16 -2 L-30 -10 L-26 4Z" fill="'+c+'"/></g>';}
 function snowman(hat){return '<g><circle cx="0" cy="22" r="24" fill="#fff" stroke="#BFD3EA" stroke-width="2"/><circle cx="0" cy="-12" r="16" fill="#fff" stroke="#BFD3EA" stroke-width="2"/><circle cx="-5" cy="-15" r="2.4" fill="#222"/><circle cx="5" cy="-15" r="2.4" fill="#222"/><path d="M0 -10 L14 -7 L0 -5Z" fill="#F28C28"/>'+(hat?'<rect x="-13" y="-38" width="26" height="14" rx="2" fill="'+hat+'"/><rect x="-18" y="-27" width="36" height="5" rx="2" fill="'+hat+'"/>':'')+'</g>';}
 function mitten(c){return '<g transform="rotate(-15)"><path d="M-14 18 L-14 -8 C-14 -22 12 -22 12 -6 L12 18 Z" fill="'+c+'"/><ellipse cx="-17" cy="0" rx="7" ry="10" fill="'+c+'"/><rect x="-16" y="14" width="30" height="8" rx="3" fill="#fff"/></g>';}
-function flake(s){return '<g stroke="#fff" stroke-width="5" stroke-linecap="round" transform="scale('+s+')"><path d="M0 -26V26M-22 -13L22 13M-22 13L22 -13"/><path d="M-6 -20L0 -14L6 -20M-6 20L0 14L6 20"/></g>';}
+function flake(s){return '<g stroke="#3A7BD5" stroke-width="5" stroke-linecap="round" transform="scale('+s+')"><path d="M0 -26V26M-22 -13L22 13M-22 13L22 -13"/><path d="M-6 -20L0 -14L6 -20M-6 20L0 14L6 20"/></g>';}
 function ball(c){return '<g><circle r="17" fill="'+c+'"/><path d="M-17 0 A17 17 0 0 0 17 0" fill="none" stroke="#fff" stroke-width="3"/></g>';}
 function star(c){return '<path d="M0 -20 L6 -6 L21 -6 L9 3 L13 18 L0 9 L-13 18 L-9 3 L-21 -6 L-6 -6Z" fill="'+c+'"/>';}
 function bone(c){return '<g transform="rotate(20)"><rect x="-20" y="-6" width="40" height="12" rx="6" fill="'+c+'"/><circle cx="-20" cy="-6" r="7" fill="'+c+'"/><circle cx="-20" cy="6" r="7" fill="'+c+'"/><circle cx="20" cy="-6" r="7" fill="'+c+'"/><circle cx="20" cy="6" r="7" fill="'+c+'"/></g>';}
@@ -61,20 +61,20 @@ var ALL=[
  {x:470,y:45,a:flake(1.1),b:''},
  {x:560,y:455,a:ball('#F2B233'),b:''},
  {x:610,y:80,a:star('#FFC93C'),b:''},
- {x:210,y:470,a:bone('#F5E6C8'),b:bone('#F28C28')},
+ {x:210,y:470,a:bone('#8B5A2B'),b:bone('#F28C28')},
  {x:400,y:470,a:heart('#E74C6F'),b:''},
  {x:30,y:300,a:flake(0.8),b:''},
  {x:545,y:120,a:'',b:'<rect x="-14" y="-10" width="28" height="20" fill="#FFE27A" stroke="#7A3A1E" stroke-width="3"/>'}
 ];
-var svgs=[].slice.call(document.querySelectorAll('.pic svg')),diffs,found,starsEl=document.getElementById('stars'),status=document.getElementById('status');
-function draw(){ svgs.forEach(function(s,side){ s.innerHTML=diffs.map(function(d){ var art=(side===d.side)?d.a:d.b; return art?'<g transform="translate('+d.x+','+d.y+')">'+art+'</g>':''; }).join('')+'<g class="marks"></g>'; }); stars(); }
+var svgs=[].slice.call(document.querySelectorAll('.pic svg')),diffs,found,starsEl=document.getElementById('stars'),statusEl=document.getElementById('status');
+function draw(){ svgs.forEach(function(s,side){ s.innerHTML=diffs.map(function(d){ var art=(side===d.side)?d.a:d.b; return art?'<g transform="translate('+d.x+','+d.y+') scale(1.4)">'+art+'</g>':''; }).join('')+'<g class="marks"></g>'; }); stars(); }
 function stars(){ var s=''; for(var i=0;i<5;i++)s+=i<found?'⭐':'☆'; starsEl.textContent=s; starsEl.setAttribute('aria-label',found+' of 5 found'); }
-function newRound(){ diffs=Curry.shuffle(ALL.slice()).slice(0,5).map(function(d){return {x:d.x,y:d.y,a:d.a,b:d.b,side:Math.random()<.5?0:1,f:false};}); found=0; draw(); status.textContent='Tap on the things that are different!'; }
+function newRound(){ diffs=Curry.shuffle(ALL.slice()).slice(0,5).map(function(d){return {x:d.x,y:d.y,a:d.a,b:d.b,side:Math.random()<.5?0:1,f:false};}); found=0; draw(); statusEl.textContent='Tap on the things that are different!'; }
 function mark(cls,x,y,r){ svgs.forEach(function(s){ var c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('class',cls); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',r); c.style.transformOrigin=x+'px '+y+'px'; s.querySelector('.marks').appendChild(c); if(cls!=='ring')setTimeout(function(){c.remove();},cls==='hint'?3200:700); }); }
 document.querySelectorAll('.pic').forEach(function(p){ p.addEventListener('pointerdown',function(e){ var r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*640,y=(e.clientY-r.top)/r.height*500;
   var hit=null,best=60; diffs.forEach(function(d){ if(d.f)return; var dist=Math.hypot(d.x-x,d.y-y); if(dist<best){best=dist;hit=d;} });
-  if(hit){ hit.f=true; found++; mark('ring',hit.x,hit.y,40); Curry.sfx.ding(); stars(); Curry.bump(starsEl,'pop');
-    var left=5-found; status.textContent=left?('Yes! '+left+' more to find.'):'You found all 5!';
+  if(hit){ hit.f=true; found++; mark('ring',hit.x,hit.y,46); Curry.sfx.ding(); stars(); Curry.bump(starsEl,'pop');
+    var left=5-found; statusEl.textContent=left?('Yes! '+left+' more to find.'):'You found all 5!';
     if(!left)setTimeout(function(){Curry.win({title:'All 5 found!',text:'Sharp eyes! Curry could never fool you.',say:'You found all five differences!',again:'New pictures',onAgain:newRound});},700); }
   else { mark('miss',x,y,22); Curry.sfx.oops(); } }); });
 document.getElementById('hint').onclick=function(){ var d=diffs.filter(function(d){return !d.f;})[0]; if(d){mark('hint',d.x,d.y,46);Curry.sfx.pop();} };
