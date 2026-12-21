@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Would Curry Do? | Play with Curry</title>
+<meta name="description" content="Pick what a playful Bernedoodle would really do!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/games.css">
+<style>
+.q{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:6px}
+.q img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--yellow);flex:none}
+.q p{margin:0;font-size:clamp(20px,5vw,26px);font-weight:600;line-height:1.25}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.opt{border:3px solid #DCE8F6;background:#F7FBFF;border-radius:20px;padding:12px 6px;font-family:inherit;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,border-color .15s}
+.opt:active{transform:scale(.96)}
+.opt .e{font-size:clamp(40px,11vw,56px);line-height:1}
+.opt .t{font-size:clamp(14px,3.8vw,18px);font-weight:500}
+.opt.right{border-color:#2EAD6B;background:#E8F8EF}
+.opt.wrong{opacity:.45}
+.why{min-height:54px;text-align:center;font-size:19px;margin:12px 0 4px}
+.progress{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.progress span{width:14px;height:14px;border-radius:50%;background:#DCE8F6}
+.progress span.ok{background:var(--orange)}
+.progress span.now{outline:3px solid var(--yellow)}
+</style>
+</head>
+<body>
+<div class="bar"><a class="back" href="../">&larr; All games</a><button class="iconbtn" id="mute" aria-label="Turn sound off">🔊</button></div>
+<main class="wrap">
+<p class="kicker">Curry's Snowflakes Game</p>
+<h1>What Would Curry Do?</h1>
+<p class="lead">Pick what a playful Bernedoodle would really do!</p>
+
+<div class="card">
+  <div class="progress" id="prog" aria-hidden="true"></div>
+  <div class="q"><img src="../assets/curry.jpg" alt="Curry"><p id="qtext"></p></div>
+  <div class="opts" id="opts"></div>
+  <div class="why" id="why" aria-live="polite"></div>
+  <div class="row"><button class="btn" id="next" style="visibility:hidden">Next question ➜</button></div>
+</div>
+
+<p class="parents">For grown-ups: this game comes from Curry's book <a href="https://www.amazon.com/dp/B0H4YTG1ZY">Snowflakes</a>.</p>
+</main>
+<script src="../assets/games.js"></script>
+<script>
+
+var Q=[
+ {q:'It starts snowing outside. Curry would…',o:[['❄️','Chase snowflakes',1],['📰','Read a newspaper'],['🚗','Drive a car']],w:'Chase snowflakes! For a Bernedoodle, snow is pure joy.'},
+ {q:'Curry sees a bike roll by. Curry would…',o:[['🏃','Run after it',1],['🧮','Do math homework'],['📞','Call a friend']],w:'Off he goes! In Snowflakes, Curry chases a bike right into the woods.'},
+ {q:'Curry is lost in the snowy woods. Curry would…',o:[['🍦','Eat ice cream'],['👃','Sniff his way home',1],['🛌','Make his bed']],w:'Good thinking! A dog\'s nose helps him find his way home.'},
+ {q:'Curry smells pancakes in the kitchen. Curry would…',o:[['🎸','Play guitar'],['🧹','Sweep the floor'],['🥞','Follow his nose to the kitchen',1]],w:'Yum! Curry\'s nose always knows where breakfast is.'},
+ {q:'Curry is cold after playing outside. Curry would…',o:[['🏊','Go swimming'],['🔥','Cuddle up warm by the fire',1],['⛱️','Go to the beach']],w:'Cozy! Warm paws feel so good after the snow.'},
+ {q:'Curry finds a big pile of fresh snow. Curry would…',o:[['🐾','Jump in and roll around',1],['☂️','Open an umbrella'],['📚','Write a book']],w:'Flop! Curry loves rolling in fresh, fluffy snow.'},
+ {q:'Curry sees his friend Higgy at the park. Curry would…',o:[['💼','Go to work'],['🎾','Play chase together',1],['📺','Watch the news']],w:'Playtime! Good friends make every day better.'},
+ {q:'Mommy says, "Time to come inside!" Curry would…',o:[['🏠','Run home to Mommy',1],['🚀','Fly a rocket'],['🎻','Play the violin']],w:'Home is the best place to end an adventure.'},
+ {q:'Curry hears the doorbell ring. Curry would…',o:[['🍳','Cook dinner'],['🐶','Bark hello and wag his tail',1],['🧦','Knit socks']],w:'Woof woof! Curry always says hello to visitors.'}
+];
+var round,qi,score,locked,qtext=document.getElementById('qtext'),opts=document.getElementById('opts'),why=document.getElementById('why'),next=document.getElementById('next'),prog=document.getElementById('prog');
+function start(){ round=Curry.shuffle(Q.slice()).slice(0,6); qi=0; score=0; show(); }
+function show(){ var q=round[qi]; locked=false; why.textContent=''; next.style.visibility='hidden';
+  prog.innerHTML=round.map(function(_,i){return '<span class="'+(i<qi?'ok':'')+(i===qi?' now':'')+'"></span>';}).join('');
+  qtext.textContent=q.q; Curry.say(q.q.replace('…',''));
+  opts.innerHTML=''; Curry.shuffle(q.o.slice()).forEach(function(o){ var b=document.createElement('button'); b.className='opt'; b.innerHTML='<span class="e" aria-hidden="true">'+o[0]+'</span><span class="t">'+o[1]+'</span>';
+    b.onclick=function(){ if(locked||b.classList.contains('wrong'))return;
+      if(o[2]){ locked=true; b.classList.add('right'); Curry.bump(b,'pop'); Curry.sfx.ding(); setTimeout(Curry.sfx.bark,250); Curry.confetti(40); why.textContent=q.w; Curry.say(q.w);
+        next.textContent = qi===round.length-1 ? 'Finish ➜' : 'Next question ➜'; next.style.visibility='visible'; next.focus(); }
+      else { b.classList.add('wrong'); Curry.bump(b,'shake'); Curry.sfx.oops(); why.textContent='Hmm, would a puppy do that? Try again!'; } };
+    opts.appendChild(b); }); }
+next.onclick=function(){ qi++; if(qi<round.length)show(); else Curry.win({title:'You know Curry!',text:'You picked what Curry would do every time.',say:'You really know Curry!',again:'Play again',onAgain:start}); };
+start();
+
+</script>
+</body>
+</html>
