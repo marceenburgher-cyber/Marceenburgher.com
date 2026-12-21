@@ -156,8 +156,8 @@ f.addEventListener('submit',function(e){e.preventDefault();
  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
  .then(function(r){return r.json();}).then(function(j){
    if(String(j.success)==='true'){f.reset();st.style.color='#1B5E20';st.textContent='Thank you! Your message is on its way, and I\u2019ll be in touch soon.';}
-   else{st.style.color='#A33';st.textContent='Sorry, the message didn\u2019t go through. Please try again in a moment.';}
- }).catch(function(){st.style.color='#A33';st.textContent='Sorry, the message didn\u2019t go through. Please try again in a moment.';})
+   else{st.style.color='#A33';st.textContent='Sorry, the message didn\u2019t go through. Please try again in a moment.'+(j&&j.message?' ('+j.message+')':'');}
+ }).catch(function(err){st.style.color='#A33';st.textContent='Sorry, the message didn\u2019t go through. Please try again in a moment. ('+((err&&err.message)||'network')+')';})
  .finally(function(){btn.disabled=false;btn.textContent='Send message';});
 });
 })();
