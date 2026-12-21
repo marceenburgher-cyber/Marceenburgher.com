@@ -47,7 +47,7 @@
 
 var WORDS=['CURRY','SNOW','MARK','MOMMY','PAWS','HOME','BIKE','MITTEN','PANCAKES','SLED','PINECONE','SNOWMAN','COCOA','ADVENTURE','BERNEDOODLE'];
 var COLORS=['#F28C28','#5AA9E6','#E74C6F','#2EAD6B','#8E6BD8','#214171','#D9A21A','#16A3A3'];
-var gridEl=document.getElementById('grid'),listEl=document.getElementById('list'),status=document.getElementById('status');
+var gridEl=document.getElementById('grid'),listEl=document.getElementById('list'),statusEl=document.getElementById('status');
 var N,G,words,placed,cellsEl,sel=[],start=null,mode='easy',foundN=0;
 function build(){
   var pool = mode==='easy' ? Curry.shuffle(WORDS.filter(function(w){return w.length<=8;})).slice(0,8) : WORDS.slice();
@@ -68,7 +68,7 @@ function build(){
   for(var y2=0;y2<N;y2++)for(var x2=0;x2<N;x2++){ var ch=G[y2][x2]||AB[Math.floor(Math.random()*AB.length)]; var c=document.createElement('div'); c.className='cell'; c.textContent=ch; c.dataset.i=y2*N+x2; gridEl.appendChild(c); cellsEl.push(c); }
   words=placed; foundN=0;
   listEl.innerHTML=words.map(function(p,i){return '<li id="w'+i+'">'+p.w+'</li>';}).join('');
-  status.textContent='Drag your finger across the letters to find a word.';
+  statusEl.textContent='Drag your finger across the letters to find a word.';
   document.querySelectorAll('.lvl button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode);});
 }
 function idxAt(e){ var el=document.elementFromPoint(e.clientX,e.clientY); return el&&el.classList.contains('cell')?+el.dataset.i:null; }
@@ -87,7 +87,7 @@ function finish(){ if(start===null)return; var s=sel.map(function(i){return cell
     sel.forEach(function(i,k){ var c=cellsEl[i]; setTimeout(function(){c.style.background=col;c.classList.add('found');Curry.bump(c,'pop');},k*40); });
     var li=document.getElementById('w'+words.indexOf(hit)); li.classList.add('done'); li.style.background=col;
     Curry.sfx.ding(); Curry.say(hit.w.toLowerCase());
-    var left=words.length-foundN; status.textContent=left?('You found '+hit.w+'! '+left+' to go.'):'You found every word!';
+    var left=words.length-foundN; statusEl.textContent=left?('You found '+hit.w+'! '+left+' to go.'):'You found every word!';
     if(!left)setTimeout(function(){Curry.win({title:'Word wizard!',text:'You found all '+words.length+' winter words from Snowflakes.',say:'You found every word!',again:'New puzzle',onAgain:build});},700); }
   else if(sel.length>1){ Curry.sfx.oops(); }
   start=null; sel=[]; paint(); }
