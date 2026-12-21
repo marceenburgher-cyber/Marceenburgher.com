@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help Curry Find His Way Home | Play with Curry</title>
+<meta name="description" content="Curry chased a bike into the snowy woods. Drag him along the path back to his house!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/games.css">
+<style>
+.mazebox{position:relative;width:100%;max-width:560px;margin:0 auto;touch-action:none;user-select:none}
+#mz{width:100%;display:block;border-radius:14px;background:#F7FBFF}
+#dog{position:absolute;border-radius:50%;border:3px solid var(--yellow);object-fit:cover;transition:left .12s linear,top .12s linear;pointer-events:none;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+#house{position:absolute;pointer-events:none;font-size:0}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:6px;justify-content:center;margin-top:12px}
+.pad button{font-size:26px;width:64px;height:64px;padding:0;border-radius:18px}
+.lvl{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+.lvl button{min-height:40px;font-size:16px;padding:0 16px}
+.lvl button[aria-pressed=true]{background:var(--orange);color:#fff;box-shadow:0 4px 0 #B8640F}
+</style>
+</head>
+<body>
+<div class="bar"><a class="back" href="../">&larr; All games</a><button class="iconbtn" id="mute" aria-label="Turn sound off">🔊</button></div>
+<main class="wrap">
+<p class="kicker">Curry's Snowflakes Game</p>
+<h1>Help Curry Find His Way Home</h1>
+<p class="lead">Curry chased a bike into the snowy woods. Drag him along the path back to his house!</p>
+
+<div class="card">
+  <div class="lvl" role="group" aria-label="Maze size">
+    <button class="btn ghost" data-n="6">Small</button><button class="btn ghost" data-n="9">Medium</button><button class="btn ghost" data-n="12">Big</button>
+  </div>
+  <div class="mazebox" id="box">
+    <canvas id="mz" aria-label="Maze. Move Curry to his house."></canvas>
+    <img id="dog" src="../assets/curry.jpg" alt="Curry">
+    <svg id="house" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 L32 8 L56 30 Z" fill="#C0392B"/><rect x="14" y="28" width="36" height="28" fill="#FFE7A8"/><rect x="27" y="38" width="10" height="18" fill="#8B5A2B"/><rect x="17" y="33" width="8" height="8" fill="#5AA9E6"/><rect x="40" y="33" width="8" height="8" fill="#5AA9E6"/><path d="M8 30 L32 8 L56 30" stroke="#fff" stroke-width="4" fill="none"/></svg>
+  </div>
+  <div class="status" id="status" aria-live="polite">Drag Curry along the path to his house!</div>
+  <div class="pad" aria-label="Arrow buttons">
+    <span></span><button class="btn ghost" data-d="0,-1" aria-label="Up">⬆️</button><span></span>
+    <button class="btn ghost" data-d="-1,0" aria-label="Left">⬅️</button><button class="btn ghost" data-d="0,1" aria-label="Down">⬇️</button><button class="btn ghost" data-d="1,0" aria-label="Right">➡️</button>
+  </div>
+</div>
+
+<p class="parents">For grown-ups: this game comes from Curry's book <a href="https://www.amazon.com/dp/B0H4YTG1ZY">Snowflakes</a>.</p>
+</main>
+<script src="../assets/games.js"></script>
+<script>
+
+var cv=document.getElementById('mz'),g=cv.getContext('2d'),dog=document.getElementById('dog'),house=document.getElementById('house'),box=document.getElementById('box'),status=document.getElementById('status');
+var N=6,W,cells,pos,trail,done,cs,dragging=false;
+function gen(n){ var c=[]; for(var y=0;y<n;y++){c.push([]);for(var x=0;x<n;x++)c[y].push({w:[1,1,1,1],v:0});}
+  var st=[[0,0]]; c[0][0].v=1; var D=[[0,-1],[1,0],[0,1],[-1,0]];
+  while(st.length){ var cur=st[st.length-1],x=cur[0],y=cur[1],opts=[];
+    for(var k=0;k<4;k++){var nx=x+D[k][0],ny=y+D[k][1]; if(nx>=0&&ny>=0&&nx<n&&ny<n&&!c[ny][nx].v)opts.push(k);}
+    if(!opts.length){st.pop();continue;} var k2=opts[Math.floor(Math.random()*opts.length)],nx2=x+D[k2][0],ny2=y+D[k2][1];
+    c[y][x].w[k2]=0; c[ny2][nx2].w[(k2+2)%4]=0; c[ny2][nx2].v=1; st.push([nx2,ny2]); }
+  return c; }
+function size(){ W=box.clientWidth; cs=W/N; cv.width=W*devicePixelRatio; cv.height=W*devicePixelRatio; cv.style.height=W+'px'; g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  var d=cs*0.82; dog.style.width=dog.style.height=d+'px'; house.style.width=house.style.height=cs*0.9+'px';
+  house.style.left=((N-1)*cs+cs*0.05)+'px'; house.style.top=((N-1)*cs+cs*0.03)+'px'; draw(); place(); }
+function draw(){ g.clearRect(0,0,W,W);
+  g.fillStyle='#F7FBFF'; g.fillRect(0,0,W,W);
+  g.fillStyle='rgba(242,140,40,.85)'; trail.forEach(function(p,i){ var x=(p[0]+.5)*cs,y=(p[1]+.5)*cs,r=cs*0.11; g.beginPath(); g.ellipse(x,y+r*.3,r*.6,r*.5,0,0,7); g.fill(); [[-.6,-.3],[-.2,-.7],[.2,-.7],[.6,-.3]].forEach(function(q){g.beginPath();g.arc(x+q[0]*r,y+q[1]*r,r*.22,0,7);g.fill();}); });
+  g.strokeStyle='#214171'; g.lineWidth=Math.max(3,cs*0.08); g.lineCap='round';
+  for(var y=0;y<N;y++)for(var x=0;x<N;x++){ var w=cells[y][x].w,X=x*cs,Y=y*cs; g.beginPath();
+    if(w[0]){g.moveTo(X,Y);g.lineTo(X+cs,Y);} if(w[1]){g.moveTo(X+cs,Y);g.lineTo(X+cs,Y+cs);} if(w[2]){g.moveTo(X,Y+cs);g.lineTo(X+cs,Y+cs);} if(w[3]){g.moveTo(X,Y);g.lineTo(X,Y+cs);} g.stroke(); }
+}
+function place(){ var d=cs*0.82; dog.style.left=(pos[0]*cs+(cs-d)/2)+'px'; dog.style.top=(pos[1]*cs+(cs-d)/2)+'px'; }
+function move(dx,dy){ if(done)return false; var k=dx===0?(dy<0?0:2):(dx>0?1:3); if(cells[pos[1]][pos[0]].w[k]){ return false; }
+  pos=[pos[0]+dx,pos[1]+dy]; var last=trail[trail.length-2];
+  if(last&&last[0]===pos[0]&&last[1]===pos[1])trail.pop(); else trail.push(pos.slice());
+  Curry.sfx.step(); draw(); place();
+  if(pos[0]===N-1&&pos[1]===N-1){ done=true; status.textContent='Curry made it home!';
+    setTimeout(function(){ Curry.win({title:'Home sweet home!',text:'You helped Curry find his way home through the snow.',say:'You helped Curry find his way home!',again:'New maze',onAgain:newMaze}); },300); }
+  return true; }
+function newMaze(){ cells=gen(N); pos=[0,0]; trail=[[0,0]]; done=false; status.textContent='Drag Curry along the path to his house!';
+  document.querySelectorAll('.lvl button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===N);}); size(); }
+function cellAt(e){ var r=cv.getBoundingClientRect(); return [Math.floor((e.clientX-r.left)/cs),Math.floor((e.clientY-r.top)/cs)]; }
+box.addEventListener('pointerdown',function(e){ dragging=true; box.setPointerCapture(e.pointerId); follow(e); });
+box.addEventListener('pointermove',function(e){ if(dragging)follow(e); });
+box.addEventListener('pointerup',function(){dragging=false;}); box.addEventListener('pointercancel',function(){dragging=false;});
+function follow(e){ var c=cellAt(e),guard=0;
+  while(guard++<3){ var dx=c[0]-pos[0],dy=c[1]-pos[1]; if(!dx&&!dy)return;
+    var moved=false; if(Math.abs(dx)>=Math.abs(dy)){ if(dx)moved=move(Math.sign(dx),0); if(!moved&&dy)moved=move(0,Math.sign(dy)); }
+    else { if(dy)moved=move(0,Math.sign(dy)); if(!moved&&dx)moved=move(Math.sign(dx),0); }
+    if(!moved){ return; } } }
+document.querySelectorAll('.pad button').forEach(function(b){ b.onclick=function(){ var d=b.dataset.d.split(',').map(Number); if(!move(d[0],d[1])){Curry.sfx.oops();Curry.bump(dog,'shake');} }; });
+document.addEventListener('keydown',function(e){ var m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]; if(m){e.preventDefault(); if(!move(m[0],m[1]))Curry.sfx.oops();} });
+document.querySelectorAll('.lvl button').forEach(function(b){ b.onclick=function(){N=+b.dataset.n;newMaze();}; });
+addEventListener('resize',size);
+newMaze();
+
+</script>
+</body>
+</html>
