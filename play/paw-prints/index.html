@@ -45,7 +45,7 @@
 <script>
 
 var PAW='<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="20"/><ellipse cx="22" cy="40" rx="10" ry="13"/><ellipse cx="40" cy="24" rx="10" ry="13"/><ellipse cx="60" cy="24" rx="10" ry="13"/><ellipse cx="78" cy="40" rx="10" ry="13"/></svg>';
-var field=document.getElementById('field'),status=document.getElementById('status'),answers=document.getElementById('answers');
+var field=document.getElementById('field'),statusEl=document.getElementById('status'),answers=document.getElementById('answers');
 var round=0,total=0,counted=0;
 var NAMES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 function place(n){ var pts=[],tries=0; while(pts.length<n&&tries<4000){tries++; var x=10+Math.random()*80,y=12+Math.random()*76; if(pts.every(function(p){return Math.hypot((p.x-x)*1.33,p.y-y)>17;}))pts.push({x:x,y:y});} return pts; }
@@ -57,18 +57,18 @@ function start(){
     b.style.setProperty('--r',(Math.random()*60-30).toFixed(0)+'deg'); b.setAttribute('aria-label','Paw print'); b.innerHTML=PAW+'<span class="n"></span>';
     b.style.opacity=0; b.style.transition='opacity .3s, transform .2s'; setTimeout(function(){b.style.opacity=1;Curry.sfx.step();},120*i);
     b.onclick=function(){ if(b.classList.contains('on'))return; counted++; b.classList.add('on'); b.querySelector('.n').textContent=counted;
-      Curry.sfx.tap(counted); Curry.say(String(counted)); status.textContent=counted+'…';
+      Curry.sfx.tap(counted); Curry.say(String(counted)); statusEl.textContent=counted+'…';
       if(counted===total)setTimeout(ask,700); };
     field.appendChild(b); });
-  status.textContent='Tap each paw print to count it!';
+  statusEl.textContent='Tap each paw print to count it!';
 }
 function ask(){
-  status.textContent='How many paw prints did Curry make?';
+  statusEl.textContent='How many paw prints did Curry make?';
   Curry.say('How many paw prints did Curry make?');
   var opts=[total]; while(opts.length<3){var v=total+[-2,-1,1,2][Math.floor(Math.random()*4)]; if(v>0&&opts.indexOf(v)<0)opts.push(v);} Curry.shuffle(opts);
   answers.innerHTML=''; opts.forEach(function(v){ var b=document.createElement('button'); b.className='btn'; b.textContent=v; b.setAttribute('aria-label',String(v));
     b.onclick=function(){ if(v===total){ Curry.sfx.ding(); round++; Curry.win({title:total+' paw prints!',text:'Great counting! Curry left those tracks in the snow.',say:total+' paw prints! Great counting!',again:'Count more paws',onAgain:start}); }
-      else { Curry.sfx.oops(); Curry.bump(b,'shake'); status.textContent='So close! Look at the numbers on the paws.'; } };
+      else { Curry.sfx.oops(); Curry.bump(b,'shake'); statusEl.textContent='So close! Look at the numbers on the paws.'; } };
     answers.appendChild(b); });
   answers.classList.add('show');
 }
