@@ -100,6 +100,7 @@ a{color:#1B1F3B}a:hover{color:#B85A0E}
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B85A0E">Your trainer</p>
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 36px; line-height: 1.15; color: #1B1F3B">Marceen A. Burgher, MBA, MHRM</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A4D63">Author, strategist, and coach. Dedicated to helping aspiring writers turn ideas into published books, through clear systems, practical guidance, and modern publishing tools.</p>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 4px"><img src="marquis-2025-badge.png" alt="Marquis Who&#8217;s Who 2025 Honored Listee badge" width="76" height="76" style="width: 76px; height: 76px; flex: 0 0 76px; display: block"><p style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45; color: #1B1F3B">Featured in Marquis Who&#8217;s Who in America (2025)</p></div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E4E1DA"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px; color: #1B1F3B">Published work</h3>
@@ -141,7 +142,7 @@ n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.rem
 </div>
 <script>
 (function(){
-var FORM_ENDPOINT='https://formsubmit.co/ajax/marceenburgher@gmail.com';
+var FORM_ENDPOINT='https://formsubmit.co/ajax/3cda677bad9ebe2334838cd5028ee384';
 var m=document.getElementById('contactModal'),f=document.getElementById('cmForm'),st=document.getElementById('cmStatus'),btn=document.getElementById('cmSend'),last=null;
 function open(e){last=e&&e.currentTarget;m.style.display='flex';document.body.style.overflow='hidden';setTimeout(function(){f.elements['name'].focus();},30);}
 function close(){m.style.display='none';document.body.style.overflow='';if(last)last.focus();}
@@ -156,8 +157,8 @@ f.addEventListener('submit',function(e){e.preventDefault();
  fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
  .then(function(r){return r.json();}).then(function(j){
    if(String(j.success)==='true'){f.reset();st.style.color='#1B5E20';st.textContent='Thank you! Your message is on its way, and I\u2019ll be in touch soon.';}
-   else{st.style.color='#A33';st.textContent='Sorry, the message didn\u2019t go through. Please try again in a moment.'+(j&&j.message?' ('+j.message+')':'');}
- }).catch(function(err){st.style.color='#A33';st.textContent='Sorry, the message didn\u2019t go through. Please try again in a moment. ('+((err&&err.message)||'network')+')';})
+   else{st.style.color='#A33';st.textContent='Sorry, the message didn\u2019t go through. Please try again in a moment.';}
+ }).catch(function(err){st.style.color='#A33';st.textContent='Sorry, the message didn\u2019t go through. Please try again in a moment.';})
  .finally(function(){btn.disabled=false;btn.textContent='Send message';});
 });
 })();
