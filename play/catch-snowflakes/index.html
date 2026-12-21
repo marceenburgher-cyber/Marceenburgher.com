@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catch the Snowflakes | Play with Curry</title>
+<meta name="description" content="It’s snowing! Help Curry catch as many snowflakes as he can.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/games.css">
+<style>
+.stage{position:relative;width:100%;aspect-ratio:3/4;max-height:70vh;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#9FC8EE 0%,#DDEBFA 70%,#fff 100%);touch-action:none;margin:0 auto}
+@media(min-width:640px){.stage{aspect-ratio:4/3}}
+#c{position:absolute;inset:0;width:100%;height:100%}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:20px;font-weight:600}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(255,255,255,.55);text-align:center;padding:16px}
+.overlay img{width:110px;height:110px;border-radius:50%;border:5px solid var(--yellow);object-fit:cover;animation:bounce 1s ease-in-out infinite}
+.overlay p{margin:0;font-size:19px;max-width:320px}
+</style>
+</head>
+<body>
+<div class="bar"><a class="back" href="../">&larr; All games</a><button class="iconbtn" id="mute" aria-label="Turn sound off">🔊</button></div>
+<main class="wrap">
+<p class="kicker">Curry's Snowflakes Game</p>
+<h1>Catch the Snowflakes</h1>
+<p class="lead">It’s snowing! Help Curry catch as many snowflakes as he can.</p>
+
+<div class="card">
+  <div class="hud"><span class="pill">❄️ <span id="score">0</span></span><span class="pill">⏱️ <span id="time">45</span></span><span class="pill">🏆 <span id="best">0</span></span></div>
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="Snowflakes falling. Move Curry to catch them."></canvas>
+    <div class="overlay" id="ov"><img src="../assets/curry.jpg" alt="Curry"><p>Move Curry left and right to catch the snowflakes. Golden flakes are worth 3!</p><button class="btn" id="go">Start!</button></div>
+  </div>
+</div>
+
+<p class="parents">For grown-ups: this game comes from Curry's book <a href="https://www.amazon.com/dp/B0H4YTG1ZY">Snowflakes</a>.</p>
+</main>
+<script src="../assets/games.js"></script>
+<script>
+
+var st=document.getElementById('stage'),cv=document.getElementById('c'),g=cv.getContext('2d'),ov=document.getElementById('ov');
+var W,H,dog={x:0,tx:0,r:40,bob:0},flakes=[],pops=[],score=0,t=45,playing=false,last=0,spawn=0;
+var img=new Image(); img.src='../assets/curry.jpg';
+var best=+localStorage.getItem('curryCatchBest')||0; document.getElementById('best').textContent=best;
+function size(){ W=st.clientWidth; H=st.clientHeight; cv.width=W*devicePixelRatio; cv.height=H*devicePixelRatio; g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); dog.r=Math.max(30,Math.min(52,W*0.09)); if(!dog.x)dog.x=dog.tx=W/2; }
+addEventListener('resize',size); size();
+function flakeShape(x,y,r,rot,gold){ g.save(); g.translate(x,y); g.rotate(rot); g.strokeStyle=gold?'#F2B233':'#fff'; g.lineWidth=gold?4:3; g.lineCap='round';
+  if(!gold){g.shadowColor='rgba(33,65,113,.35)';g.shadowBlur=4;}
+  for(var i=0;i<6;i++){ g.beginPath(); g.moveTo(0,0); g.lineTo(0,-r); g.moveTo(0,-r*.55); g.lineTo(-r*.25,-r*.8); g.moveTo(0,-r*.55); g.lineTo(r*.25,-r*.8); g.stroke(); g.rotate(Math.PI/3); }
+  g.restore(); }
+function drawDog(){ var y=H-dog.r-10+Math.sin(dog.bob)*3;
+  g.save(); g.beginPath(); g.arc(dog.x,y,dog.r,0,7); g.closePath(); g.fillStyle='#fff'; g.fill(); g.clip(); if(img.complete)g.drawImage(img,dog.x-dog.r,y-dog.r,dog.r*2,dog.r*2); g.restore();
+  g.beginPath(); g.arc(dog.x,y,dog.r,0,7); g.lineWidth=5; g.strokeStyle='#FFC93C'; g.stroke(); }
+function frame(ts){ var dt=Math.min(0.05,(ts-last)/1000||0); last=ts;
+  g.clearRect(0,0,W,H);
+  /* background hills */
+  g.fillStyle='#fff'; g.beginPath(); g.moveTo(0,H*.86); g.quadraticCurveTo(W*.3,H*.78,W*.55,H*.87); g.quadraticCurveTo(W*.8,H*.95,W,H*.84); g.lineTo(W,H); g.lineTo(0,H); g.fill();
+  if(playing){ t-=dt; if(t<=0){t=0;end();} document.getElementById('time').textContent=Math.ceil(t);
+    var speed=1+(45-t)/30; spawn-=dt; if(spawn<=0){ spawn=Math.max(0.22,0.7-(45-t)/90); var gold=Math.random()<0.12; flakes.push({x:20+Math.random()*(W-40),y:-20,r:gold?16:10+Math.random()*7,v:(70+Math.random()*60)*speed,s:(Math.random()-.5)*2,rot:0,gold:gold,ph:Math.random()*6}); } }
+  dog.x+=(dog.tx-dog.x)*Math.min(1,dt*14); dog.bob+=dt*8;
+  var dy=H-dog.r-10;
+  flakes=flakes.filter(function(f){ f.y+=f.v*dt; f.ph+=dt*2; f.x+=Math.sin(f.ph)*f.s; f.rot+=dt;
+    if(playing&&Math.hypot(f.x-dog.x,f.y-dy)<dog.r+f.r*.6){ var pts=f.gold?3:1; score+=pts; document.getElementById('score').textContent=score;
+      pops.push({x:f.x,y:f.y,txt:'+'+pts,a:1,gold:f.gold}); if(f.gold){Curry.sfx.ding();}else Curry.sfx.tap(score%8); return false; }
+    flakeShape(f.x,f.y,f.r,f.rot,f.gold); return f.y<H+30; });
+  drawDog();
+  pops=pops.filter(function(p){ p.y-=40*dt; p.a-=dt*1.4; g.globalAlpha=Math.max(0,p.a); g.fillStyle=p.gold?'#B4530A':'#214171'; g.font='600 22px Fredoka, sans-serif'; g.textAlign='center'; g.fillText(p.txt,p.x,p.y); g.globalAlpha=1; return p.a>0; });
+  requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+function point(e){ var r=st.getBoundingClientRect(); dog.tx=Math.max(dog.r,Math.min(W-dog.r,e.clientX-r.left)); }
+st.addEventListener('pointerdown',function(e){ if(e.target.closest('button'))return; st.setPointerCapture(e.pointerId); point(e); });
+st.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'||e.buttons)point(e); });
+document.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){dog.tx=Math.max(dog.r,dog.tx-W*0.12);e.preventDefault();} if(e.key==='ArrowRight'){dog.tx=Math.min(W-dog.r,dog.tx+W*0.12);e.preventDefault();} });
+function begin(){ score=0; t=45; flakes=[]; pops=[]; spawn=0; document.getElementById('score').textContent=0; ov.style.display='none'; playing=true; Curry.sfx.bark(); }
+function end(){ playing=false; var nb=score>best; if(nb){best=score;localStorage.setItem('curryCatchBest',best);document.getElementById('best').textContent=best;}
+  Curry.win({title:score+' snowflakes!',text:nb?'A new best score! Curry is doing happy zoomies.':'Curry had so much fun catching snowflakes with you.',say:'You caught '+score+' snowflakes!',again:'Play again',onAgain:begin}); }
+document.getElementById('go').onclick=begin;
+
+</script>
+</body>
+</html>
