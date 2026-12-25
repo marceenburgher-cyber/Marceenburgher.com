@@ -50,11 +50,28 @@ a{color:#1B1F3B}a:hover{color:#B85A0E}
 </div>
 </header>
 <section style="max-width: 1160px; margin: 0 auto; padding: 48px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<div id="top-row" style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 32px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px; max-width: 720px">
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B85A0E">Nonfiction &amp; poetry</p>
 <h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.1">For Grown-Ups</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4A4D63">Books, excerpts, and essays on power, boundaries, decision fatigue, and repair, written with precision and practical application. These books are for adult readers.</p>
 <p style="margin: 0; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.45; color: #1B1F3B">I don&#8217;t romanticize chaos. I study it, and build structure where truth is required to survive.</p>
+</div>
+<aside id="new-release" aria-label="New release" style="flex: 0 1 360px; width: 100%; max-width: 380px; min-width: 0; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: #FFFFFF; border: 1px solid #E4E1DA; box-shadow: 0 10px 28px rgba(27,31,59,0.10)">
+<div style="display: flex; gap: 16px; padding: 18px">
+<img src="images/discernment-after-healing.jpg" alt="Cover of Discernment After Healing" style="flex: none; width: 112px; height: 168px; object-fit: cover; border-radius: 6px; display: block; box-shadow: 0 4px 12px rgba(27,31,59,0.18)">
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B85A0E">New release</p>
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.2; color: #1B1F3B">Discernment After Healing</h3>
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #1B5E20; background: #E3F2E5; padding: 4px 10px; border-radius: 999px">Out now</span>
+<a href="https://www.amazon.com/dp/B0HXRL3L3H" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 2px; padding: 0 18px; border-radius: 999px; background: #1B1F3B; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">See it on Amazon</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; background: #0F4C4A; color: #F6F3EC">
+<p style="margin: 0; font-size: 14px; line-height: 1.4"><strong style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 16px; color: #F3D9A0">The Reclamation Retreat</strong><br>Jamaica &middot; Coming soon</p>
+<a href="#reclamation-retreat" id="spotlightSignup" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #F3D9A0; color: #0F4C4A; font-weight: 600; font-size: 14px; text-decoration: none">Get first word</a>
+</div>
+</aside>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 32px 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -221,6 +238,9 @@ var btn=f.querySelector('button');btn.disabled=true;st.textContent='Sending...';
 fetch('https://formsubmit.co/ajax/3cda677bad9ebe2334838cd5028ee384',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em,_subject:'Reclamation Retreat: get first word',_template:'table',_captcha:'false',message:'Please send me first word about The Reclamation Retreat.'})})
 .then(function(r){return r.json();}).then(function(d){if(d&&(d.success===true||d.success==='true')){st.textContent='Thank you! You\'re on the list for first word.';f.reset();}else{throw new Error();}})
 .catch(function(){st.textContent='Something went wrong. Please try again in a moment.';}).then(function(){btn.disabled=false;});});})();
+</script>
+<script>
+(function(){var a=document.getElementById('spotlightSignup'),i=document.getElementById('retreatEmail');if(!a||!i)return;a.addEventListener('click',function(){setTimeout(function(){i.focus({preventScroll:true});},450);});})();
 </script>
 </body>
 </html>
