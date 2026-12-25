@@ -149,6 +149,22 @@ a{color:#1B1F3B}a:hover{color:#B85A0E}
 </div>
 </div>
 </div>
+<div id="reclamation-retreat" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px; padding: 32px; border-radius: 18px; background: linear-gradient(135deg, #0F4C4A 0%, #12393F 100%); color: #F6F3EC">
+<img src="images/reclamation-retreat.jpg" alt="The Reclamation Retreat, Return to Yourself. Jamaica, coming soon" style="flex: 0 1 300px; width: 100%; max-width: 300px; height: auto; border-radius: 12px; display: block; margin: 0 auto; box-shadow: 0 12px 30px rgba(0,0,0,0.3); border: 2px solid #C9A24A">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #F3D9A0">Jamaica &middot; Coming soon</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 34px; line-height: 1.15; color: #F6F3EC">The Reclamation Retreat&#8482;</h2>
+<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 19px; color: #F3D9A0">Return to yourself.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #D9E4E2">An in-person retreat in Jamaica that brings the five steps of Discernment After Healing to life: my story, my discovery, the belief, the reframe, and your turn.</p>
+<form id="retreatForm" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
+<label for="retreatEmail" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Your email</label>
+<input id="retreatEmail" type="email" name="email" required placeholder="Your email" autocomplete="email" style="flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 1px solid #C9A24A; background: #FFFFFF; color: #1B1F3B; font-size: 16px">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
+<button type="submit" style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: #F3D9A0; color: #0F4C4A; font-weight: 600; font-size: 16px; cursor: pointer">Get first word</button>
+</form>
+<p id="retreatStatus" role="status" style="margin: 0; font-size: 14px; line-height: 1.5; color: #D9E4E2">Leave your email and you'll be the first to hear when dates open.</p>
+</div>
+</div>
 <div style="display: flex; flex-direction: column; gap: 20px; padding-top: 24px; border-top: 1px solid #E4E1DA">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B85A0E">Frameworks</p>
@@ -197,6 +213,14 @@ a{color:#1B1F3B}a:hover{color:#B85A0E}
 (function(){var b=document.getElementById('menuBtn'),n=document.getElementById('sitenav');if(!b||!n)return;
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');}});})();
+</script>
+<script>
+(function(){var f=document.getElementById('retreatForm'),st=document.getElementById('retreatStatus');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();if(f._honey.value)return;var em=f.email.value.trim();if(!em)return;
+var btn=f.querySelector('button');btn.disabled=true;st.textContent='Sending...';
+fetch('https://formsubmit.co/ajax/3cda677bad9ebe2334838cd5028ee384',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({email:em,_subject:'Reclamation Retreat: get first word',_template:'table',_captcha:'false',message:'Please send me first word about The Reclamation Retreat.'})})
+.then(function(r){return r.json();}).then(function(d){if(d&&(d.success===true||d.success==='true')){st.textContent='Thank you! You\'re on the list for first word.';f.reset();}else{throw new Error();}})
+.catch(function(){st.textContent='Something went wrong. Please try again in a moment.';}).then(function(){btn.disabled=false;});});})();
 </script>
 </body>
 </html>
