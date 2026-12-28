@@ -25,7 +25,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .progress span.ok{background:var(--orange)}
 .progress span.now{outline:3px solid var(--yellow);outline-offset:1px}
 .pic{position:relative;border-radius:18px;overflow:hidden;background:#0d1d3a;min-height:120px}
-.pic img{display:block;width:100%;height:auto}
+.pic img{display:block;width:100%;height:auto;max-height:44vh;object-fit:cover}
 .pic.go img{animation:glow 1.2s ease-out}
 @keyframes glow{0%{filter:brightness(1)}35%{filter:brightness(1.35) saturate(1.2)}100%{filter:brightness(1)}}
 .ask{display:flex;align-items:center;gap:12px;margin:14px 2px 4px}
