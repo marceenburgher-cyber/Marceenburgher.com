@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paws &amp; Parables: Little Paws, Big Lessons | Play with Curry</title>
+<meta name="description" content="Answer the bedtime questions from Curry's Paws &amp; Parables stories, starting with Baby Jesus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/games.css">
+<style>
+body{padding-bottom:env(safe-area-inset-bottom)}
+.bar{padding-top:max(10px,env(safe-area-inset-top))}
+.stories{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:520px;margin:0 auto}
+.story{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border-radius:22px;background:#fff;border:3px solid #C8102E;box-shadow:0 6px 0 #C8102E;font-family:inherit;color:var(--navy);text-align:left;cursor:pointer;transition:transform .15s}
+.story:hover{transform:translateY(-3px) rotate(-.5deg)}
+.story:active{transform:translateY(3px);box-shadow:0 2px 0 #C8102E}
+.story img{flex:none;width:92px;height:100px;object-fit:cover;border-radius:14px}
+.story b{display:block;font-size:22px;font-weight:600;line-height:1.15}
+.story span{display:block;font-size:16px;color:#3D5373}
+.story .go{margin-top:8px;display:inline-block;background:var(--yellow);border-radius:999px;padding:4px 16px;font-weight:600;color:var(--navy)}
+.soon{text-align:center;color:#3D5373;font-size:16px;margin:16px 0 0}
+.progress{display:flex;gap:7px;justify-content:center;margin:2px 0 10px}
+.progress span{width:15px;height:15px;border-radius:50%;background:#DCE8F6}
+.progress span.ok{background:var(--orange)}
+.progress span.now{outline:3px solid var(--yellow);outline-offset:1px}
+.pic{position:relative;border-radius:18px;overflow:hidden;background:#0d1d3a;min-height:120px}
+.pic img{display:block;width:100%;height:auto}
+.pic.go img{animation:glow 1.2s ease-out}
+@keyframes glow{0%{filter:brightness(1)}35%{filter:brightness(1.35) saturate(1.2)}100%{filter:brightness(1)}}
+.ask{display:flex;align-items:center;gap:12px;margin:14px 2px 4px}
+.ask p{flex:1;margin:0;font-size:clamp(20px,5.2vw,26px);font-weight:600;line-height:1.25}
+.hear{flex:none}
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+@media(min-width:700px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{flex-direction:column;text-align:center;justify-content:flex-start;padding:16px 10px}}
+.opt{display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 14px;border:3px solid #DCE8F6;background:#F7FBFF;border-radius:20px;font-family:inherit;color:var(--navy);text-align:left;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.opt:focus-visible{outline:4px solid var(--orange);outline-offset:2px}
+.opt:active{transform:scale(.97)}
+.opt .e{flex:none;font-size:clamp(34px,9vw,46px);line-height:1}
+.opt .t{font-size:clamp(17px,4.4vw,20px);font-weight:500;line-height:1.25}
+.opt.right{border-color:#2EAD6B;background:#E8F8EF}
+.opt.wrong{opacity:.45}
+.cheer{display:flex;align-items:center;gap:12px;min-height:96px;margin:14px 0 6px}
+.pup{position:relative;flex:none;width:84px;height:84px}
+.pup img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid var(--yellow);background:#fff}
+.pup .woof{position:absolute;top:-14px;right:-18px;background:var(--orange);color:#fff;font-weight:600;font-size:15px;padding:3px 10px;border-radius:999px;opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s cubic-bezier(.2,1.6,.4,1)}
+.pup.happy .woof{opacity:1;transform:scale(1)}
+.pup.happy img{animation:hop .55s ease-in-out 2}
+.pup.tilt img{animation:tilt 1s ease-in-out}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-16px) rotate(-8deg)}60%{transform:translateY(-6px) rotate(8deg)}}
+@keyframes tilt{0%,100%{transform:rotate(0)}30%,70%{transform:rotate(-16deg)}}
+.msg{flex:1;margin:0;font-size:19px;line-height:1.4}
+.msg.good{color:#1D7A4A}
+.row{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.pup img,.pic img,.story,.opt{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar"><a class="back" href="../">&larr; All games</a><button class="iconbtn" id="mute" aria-label="Turn sound off">🔊</button></div>
+<main class="wrap">
+<p class="kicker">Paws &amp; Parables: Bedtime with Curry</p>
+<h1>Little Paws, Big Lessons</h1>
+
+<section id="pick">
+  <p class="lead">Pick a story, then answer Curry's bedtime questions. You don't need the book to play.</p>
+  <div class="stories" id="stories"></div>
+  <p class="soon">More Paws &amp; Parables stories are on the way!</p>
+</section>
+
+<section id="play" hidden>
+  <div class="card">
+    <div class="progress" id="prog" aria-hidden="true"></div>
+    <div class="pic" id="pic"><img id="qimg" alt=""></div>
+    <div class="ask"><p id="qtext"></p><button class="iconbtn hear" id="hear" aria-label="Read the question out loud">🗣️</button></div>
+    <div class="opts" id="opts"></div>
+    <div class="cheer">
+      <div class="pup" id="pup"><img src="../assets/curry.jpg" alt="Curry"><span class="woof">Woof!</span></div>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </div>
+    <div class="row"><button class="btn" id="next" hidden>Next question ➜</button></div>
+  </div>
+</section>
+
+<p class="parents" id="note">For grown-ups: these are the bedtime questions from Curry's Paws &amp; Parables books by Marceen A. Burgher. Every game is free, with no ads and no sign-up.</p>
+</main>
+<script src="../assets/games.js"></script>
+<script src="stories.js"></script>
+<script>
+{
+  var $ = function (id) { return document.getElementById(id); };
+  var S = window.PAWS_STORIES || [], story, qs, qi, locked;
+
+  /* Original kid jingle (written for this game, no samples): bells + sleigh-bell shimmer */
+  var AC = null;
+  function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+  function quiet() { try { return localStorage.getItem('curryMuted') === '1'; } catch (e) { return false; } }
+  function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function bell(a, m, t, d, v) {
+    [[1, 'triangle', v], [2, 'sine', v * 0.35], [3.01, 'sine', v * 0.12]].forEach(function (p) {
+      var o = a.createOscillator(), g = a.createGain(); o.type = p[1]; o.frequency.value = hz(m) * p[0];
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p[2], t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.05);
+    });
+  }
+  function jingle(a, t, v) {
+    var n = Math.floor(a.sampleRate * 0.09), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n / 5));
+    var s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = 6000; g.gain.value = v;
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
+  }
+  function play(notes, beat, shimmer) {
+    var a = ac(); if (!a || quiet()) return; var t0 = a.currentTime + 0.05;
+    notes.forEach(function (n) { bell(a, n[1], t0 + n[0] * beat, Math.max(0.35, n[2] * beat + 0.25), 0.2); });
+    if (shimmer) { var end = notes.reduce(function (m, n) { return Math.max(m, n[0] + n[2]); }, 0); for (var k = 0; k < end; k += 0.5) jingle(a, t0 + k * beat, k % 1 ? 0.12 : 0.2); }
+  }
+  /* (beat, midi note, length) */
+  var CHEER = [[0, 67, .5], [.5, 71, .5], [1, 74, .5], [1.5, 79, .5], [2, 76, .5], [2.5, 79, 1.5]];
+  var SONG = [
+    [0, 67, 1], [1, 71, 1], [2, 74, 2], [4, 76, 1], [5, 74, 1], [6, 71, 2],
+    [8, 72, 1], [9, 76, 1], [10, 79, 2], [12, 78, 1], [13, 76, 1], [14, 74, 2],
+    [16, 71, 1], [17, 74, 1], [18, 79, 2], [20, 81, 1], [21, 79, 1], [22, 76, 1], [23, 78, 1], [24, 79, 4],
+    [24, 55, 4], [24, 62, 4]
+  ];
+
+  function stories() {
+    $('stories').innerHTML = S.map(function (s, i) {
+      return '<button class="story" data-i="' + i + '"><img src="' + s.cover + '" alt=""><span><b>' + s.title + '</b><span>' + s.edition + '</span><span class="go">Play ➜</span></span></button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('.story'), function (b) { b.onclick = function () { ac(); start(S[+b.dataset.i]); }; });
+  }
+
+  function start(s) {
+    story = s; qs = s.questions; qi = 0;
+    $('pick').hidden = true; $('play').hidden = false;
+    $('note').textContent = 'For grown-ups: these are the bedtime questions from Curry\u2019s Paws & Parables book ' + s.edition + ': ' + s.title + ', by Marceen A. Burgher. ' + (s.note || '') + ' Free, with no ads and no sign-up.';
+    show(); window.scrollTo(0, 0);
+  }
+
+  function show() {
+    var q = qs[qi]; locked = false;
+    $('prog').innerHTML = qs.map(function (_, i) { return '<span class="' + (i < qi ? 'ok' : '') + (i === qi ? ' now' : '') + '"></span>'; }).join('');
+    $('qimg').src = q.img; $('qimg').alt = q.alt || '';
+    $('qtext').textContent = q.q; $('msg').textContent = ''; $('msg').className = 'msg';
+    $('pup').className = 'pup'; $('next').hidden = true;
+    $('opts').innerHTML = '';
+    var order = q.all ? q.o.slice() : Curry.shuffle(q.o.slice());
+    order.forEach(function (o) {
+      var b = document.createElement('button'); b.className = 'opt';
+      b.innerHTML = '<span class="e" aria-hidden="true">' + o[0] + '</span><span class="t"></span>';
+      b.querySelector('.t').textContent = o[1];
+      b.onclick = function () { answer(b, o, q); };
+      $('opts').appendChild(b);
+    });
+    Curry.say(q.q);
+  }
+
+  function answer(b, o, q) {
+    if (locked || b.classList.contains('wrong')) return;
+    var pup = $('pup');
+    if (o[2]) {
+      locked = true; b.classList.add('right'); Curry.bump(b, 'pop');
+      pup.className = 'pup'; void pup.offsetWidth; pup.className = 'pup happy';
+      $('pic').classList.remove('go'); void $('pic').offsetWidth; $('pic').classList.add('go');
+      Curry.sfx.bark(); setTimeout(function () { play(CHEER, 0.16, true); }, 420);
+      Curry.confetti(50);
+      $('msg').textContent = q.right; $('msg').className = 'msg good';
+      setTimeout(function () { Curry.say(q.right); }, 1300);
+      $('next').textContent = qi === qs.length - 1 ? 'Finish ➜' : 'Next question ➜';
+      $('next').hidden = false;
+    } else {
+      b.classList.add('wrong'); Curry.bump(b, 'shake'); Curry.sfx.oops();
+      pup.className = 'pup'; void pup.offsetWidth; pup.className = 'pup tilt';
+      $('msg').textContent = o[3] || 'Hmm, Curry tilts his head. Try again!';
+      Curry.say($('msg').textContent);
+    }
+  }
+
+  $('next').onclick = function () {
+    qi++;
+    if (qi < qs.length) { show(); $('play').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    $('prog').innerHTML = qs.map(function () { return '<span class="ok"></span>'; }).join('');
+    Curry.win({ title: 'Woof! You did it!', text: 'You answered every question from ' + story.title + '. Curry is so proud of you!', again: 'Play again', onAgain: function () { qi = 0; show(); } });
+    setTimeout(function () { play(SONG, 0.22, true); }, 1300);
+  };
+  $('hear').onclick = function () { Curry.say($('qtext').textContent); };
+
+  stories();
+  if (S.length === 1 && location.hash === '#' + S[0].id) start(S[0]);
+}
+</script>
+</body>
+</html>
